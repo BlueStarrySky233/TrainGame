@@ -11043,8 +11043,8 @@ MonoBehaviour:
   trackProfile: {fileID: 11400000, guid: 7eba7921e85d7ea4facc60168d2c04c4, type: 2}
   stationSideOffset: -71.200005
   mirrorStation: 0
-  stationIntervalMin: 500
-  stationIntervalMax: 1500
+  stationIntervalMin: 1500
+  stationIntervalMax: 5000
   seed: 0
   spawnChaseCamera: 0
   takeOverMainCamera: 0
@@ -11177,7 +11177,7 @@ MonoBehaviour:
   releaseDistance: 500
   hardReleaseDistance: 1000
   sweepInterval: 1
-  junctionProbability: 1
+  junctionProbability: 0.5
   turnoutAngle: 45
   turnoutLength: 100
   outwardHoldDistance: 400
@@ -11186,6 +11186,7 @@ MonoBehaviour:
   curveDetectThreshold: 1.5
   maxActiveBranches: 4
   maxJunctionDepth: 2
+  branchMaxAccumulatedTurn: 120
   branchDoubleTrack: 1
   junctionStationMargin: 60
   debugForceJunction: 0

@@ -53,17 +53,17 @@ Material:
     m_Floats:
     - _Anisotropy: 0.76
     - _B: -2
-    - _CloudAnisotropy: 0.60049975
-    - _CloudBrightness: 79.997925
+    - _CloudAnisotropy: 0.79950047
+    - _CloudBrightness: 79.99847
     - _CloudDensity: 1.9995002
     - _CloudDensitySmoothness: 1
     - _CloudHeight: 0.99950016
     - _CloudPhase: 0
-    - _CloudScale: 0.49950016
+    - _CloudScale: 0.100499794
     - _CloudSmoothness: 0
-    - _CloudSoftness: 0.7495003
+    - _CloudSoftness: 0.50049984
     - _CloudSpeed: 5
-    - _CloudThickness: 0.09950003
+    - _CloudThickness: 0.00049987365
     - _CloudTwirl: 0.50049937
     - _DayBrightness: 1
     - _DayScatterStrength: 1
@@ -94,14 +94,14 @@ Material:
     - _Wavelength: 0
     - _X: 1
     m_Colors:
-    - _CloudColour: {r: 0.9999417, g: 0.9999417, b: 0.9999417, a: 1}
+    - _CloudColour: {r: 0.1332951, g: 0.1332951, b: 0.1332951, a: 1}
     - _Coefficients: {r: 1, g: 1, b: 1, a: 0}
     - _Colour: {r: 1, g: 1, b: 1, a: 1}
     - _Colour_Toggle: {r: 100, g: 100, b: 100, a: 0}
     - _Colour_Weights: {r: 1, g: 1, b: 1, a: 0}
-    - _DayColour: {r: 0.9998976, g: 0.56460845, b: 0.36860502, a: 1}
+    - _DayColour: {r: 0.37644354, g: 0.376443, b: 0.37642947, a: 1}
     - _DensityRemap: {r: 0.1, g: 2, b: 0, a: 0}
-    - _EveningColour: {r: 0.9998976, g: 0.92150706, b: 0.015719738, a: 1}
+    - _EveningColour: {r: 0.99857247, g: 0.92034984, b: 0.016492201, a: 1}
     - _ScatteringCoefficients: {r: 5.8, g: 13.5, b: 33.1, a: 0}
     - _SizeMultiplier: {r: 1, g: 0.1, b: 1, a: 0}
     - _SkyColour: {r: 1, g: 1, b: 1, a: 1}
