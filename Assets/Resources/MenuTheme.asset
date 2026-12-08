@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2844ce6eafc39664ebf93852f7cd68c4, type: 3}
+  m_Name: MenuTheme
+  m_EditorClassIdentifier: Assembly-CSharp::BrokenTracks.Menu.MenuTheme
+  background: {r: 0.055, g: 0.063, b: 0.075, a: 1}
+  panel: {r: 0.09, g: 0.1, b: 0.12, a: 0.92}
+  textPrimary: {r: 0.94, g: 0.95, b: 0.96, a: 1}
+  textSecondary: {r: 0.63, g: 0.66, b: 0.7, a: 1}
+  textHint: {r: 0.48, g: 0.52, b: 0.57, a: 1}
+  accent: {r: 0.98, g: 0.72, b: 0.28, a: 1}
+  error: {r: 0.98, g: 0.44, b: 0.38, a: 1}
+  buttonNormal: {r: 0.15, g: 0.17, b: 0.2, a: 1}
+  buttonHover: {r: 0.22, g: 0.25, b: 0.29, a: 1}
+  buttonPressed: {r: 0.11, g: 0.12, b: 0.15, a: 1}
+  buttonDisabled: {r: 0.12, g: 0.13, b: 0.15, a: 0.6}
+  buttonText: {r: 0.94, g: 0.95, b: 0.96, a: 1}
+  inputBackground: {r: 0.1, g: 0.11, b: 0.13, a: 1}
+  inputText: {r: 0.94, g: 0.95, b: 0.96, a: 1}
+  inputPlaceholder: {r: 0.45, g: 0.48, b: 0.52, a: 1}
+  titleFont: {fileID: 11400000, guid: d2bae9587f714de4797f20fa8561a8b6, type: 2}
+  headingFont: {fileID: 11400000, guid: ca2b7faa9c743a94b8b8c1e1309bc6bc, type: 2}
+  bodyFont: {fileID: 11400000, guid: eb68a0e9a4ceb30498fe660673b45f31, type: 2}
+  buttonFont: {fileID: 11400000, guid: 358290c089aa9d04e82e02194f4dcddd, type: 2}
+  accentFont: {fileID: 11400000, guid: ca2b7faa9c743a94b8b8c1e1309bc6bc, type: 2}
+  titleSize: 54
+  headingSize: 30
+  subheadingSize: 20
+  bodySize: 17
+  buttonSize: 18
+  hintSize: 14
+  panelPadding: 32
+  elementSpacing: 12
+  buttonHeight: 52
+  inputHeight: 44
+  panelSprite: {fileID: 0}
+  buttonSprite: {fileID: 0}
+  inputSprite: {fileID: 0}
+  logo: {fileID: 0}
+  cornerRadius: 6

@@ -1,0 +1,140 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3825522f5e34dc041ab95af7a3683385, type: 3}
+  m_Name: MenuTexts
+  m_EditorClassIdentifier: Assembly-CSharp::BrokenTracks.Menu.MenuTexts
+  entries:
+  - key: menu.title
+    value: BROKEN TRACKS
+  - key: menu.subtitle
+    value: "\u5C40\u57DF\u7F51\u5408\u4F5C"
+  - key: menu.name_label
+    value: 
+  - key: menu.name_placeholder
+    value: 
+  - key: menu.single
+    value: "\u5355\u4EBA\u6E38\u620F"
+  - key: menu.host
+    value: "\u521B\u5EFA\u5C40\u57DF\u7F51\u6E38\u620F"
+  - key: menu.join
+    value: "\u52A0\u5165\u6E38\u620F"
+  - key: menu.quit
+    value: 
+  - key: join.title
+    value: "\u52A0\u5165\u6E38\u620F"
+  - key: join.address_label
+    value: 
+  - key: join.address_placeholder
+    value: 
+  - key: join.port_label
+    value: 
+  - key: join.port_placeholder
+    value: 
+  - key: join.connect
+    value: "\u8FDE\u63A5"
+  - key: join.discovery_title
+    value: 
+  - key: join.discovery_hint
+    value: 
+  - key: join.discovery_empty
+    value: 
+  - key: join.back
+    value: "\u8FD4\u56DE"
+  - key: lobby.title
+    value: "\u5927\u5385"
+  - key: lobby.count
+    value: 
+  - key: lobby.empty
+    value: "\uFF08\u8FD8\u6CA1\u6709\u73A9\u5BB6\uFF09"
+  - key: lobby.host_tag
+    value: 
+  - key: lobby.ready
+    value: "\u51C6\u5907 / \u53D6\u6D88\u51C6\u5907"
+  - key: lobby.waiting
+    value: 
+  - key: lobby.ready_toggle
+    value: 
+  - key: lobby.start
+    value: "\u5F00\u59CB\u6E38\u620F\uFF08\u4E3B\u673A\uFF09"
+  - key: lobby.start_waiting
+    value: 
+  - key: lobby.leave
+    value: "\u79BB\u5F00\u5927\u5385"
+  - key: loading.title
+    value: "\u6B63\u5728\u52A0\u8F7D\u2026"
+  - key: error.title
+    value: "\u51FA\u9519\u4E86"
+  - key: error.back
+    value: "\u8FD4\u56DE\u4E3B\u83DC\u5355"
+  - key: err.host_failed
+    value: 
+  - key: err.client_failed
+    value: 
+  - key: err.single_failed
+    value: 
+  - key: err.full
+    value: "\u5927\u5385\u5DF2\u6EE1\uFF08\u4E0A\u9650 {0} \u4EBA\uFF09"
+  - key: err.started
+    value: "\u6E38\u620F\u5DF2\u7ECF\u5F00\u59CB\uFF0C\u65E0\u6CD5\u52A0\u5165"
+  - key: err.version
+    value: "\u7248\u672C\u4E0D\u4E00\u81F4\uFF1A\u4E3B\u673A {0}\uFF0C\u672C\u673A
+      {1}"
+  - key: err.timeout
+    value: "\u8FDE\u63A5\u8D85\u65F6"
+  - key: err.host_left
+    value: 
+  - key: status.connecting
+    value: 
+  - key: status.host_online
+    value: 
+  - key: status.firewall
+    value: 
+  - key: common.on
+    value: 
+  - key: common.off
+    value: 
+  - key: menu.name.label
+    value: "\u4F60\u7684\u540D\u5B57"
+  - key: join.address
+    value: "IP \u5730\u5740"
+  - key: join.port
+    value: "\u7AEF\u53E3"
+  - key: join.list.title
+    value: "\u5C40\u57DF\u7F51\u91CC\u627E\u5230\u7684\u6E38\u620F"
+  - key: join.list.hint
+    value: "\uFF08\u6BCF\u79D2\u5237\u65B0\uFF09"
+  - key: err.host.failed
+    value: "\u4E3B\u673A\u542F\u52A8\u5931\u8D25\uFF0C\u7AEF\u53E3 {0} \u53EF\u80FD\u88AB\u5360\u7528"
+  - key: err.client.failed
+    value: "\u8FDE\u63A5\u5931\u8D25"
+  - key: err.single.failed
+    value: "\u5355\u4EBA\u542F\u52A8\u5931\u8D25"
+  - key: err.host.left
+    value: "\u4E0E\u4E3B\u673A\u65AD\u5F00\u8FDE\u63A5"
+  - key: net.host.online
+    value: "\u4E3B\u673A\u5728\u7EBF  {0}:{1}   \u5C40\u57DF\u7F51\u5185\u5176\u4ED6\u73A9\u5BB6\u53EF\u7528\u300C\u52A0\u5165\u6E38\u620F\u300D\u6216\u4ECE\u53D1\u73B0\u5217\u8868\u9009\u62E9"
+  - key: net.connecting
+    value: "\u6B63\u5728\u8FDE\u63A5 {0}:{1}\u2026"
+  - key: lobby.counter
+    value: "\u5927\u5385   {0}/{1}   \u79CD\u5B50 {2}"
+  - key: lobby.entry
+    value: '{0}{1}   {2}   client {3}'
+  - key: lobby.entry.host
+    value: '{0}{1}   {2}   client {3}'
+  - key: menu.name.placeholder
+    value: Player
+  - key: lobby.status.host
+    value: "\u5DF2\u51C6\u5907"
+  - key: lobby.status.waiting
+    value: "\u7B49\u5F85\u4E2D"
+  - key: err.password
+    value: "\u5BC6\u7801\u9519\u8BEF"

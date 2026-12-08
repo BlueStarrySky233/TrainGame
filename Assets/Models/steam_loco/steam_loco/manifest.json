@@ -1,0 +1,2508 @@
+{
+ "name": "steam_loco_lowpoly_rigged",
+ "units": "m",
+ "forward_axis_blender": "-Y",
+ "up_axis_blender": "+Z",
+ "unity_expected": {
+  "forward": "+Z",
+  "up": "+Y",
+  "scale": "1 unit = 1 m"
+ },
+ "origin": "LocoRoot 在轨面中心 (0,0,0)；Z=0 为落地面",
+ "objects": 266,
+ "empties": 5,
+ "tris": 7756,
+ "materials": [
+  "M-black",
+  "M-brass",
+  "M-brick",
+  "M-copper",
+  "M-fire",
+  "M-glass",
+  "M-iron",
+  "M-maroon",
+  "M-paint",
+  "M-steel",
+  "M-wood"
+ ],
+ "bbox_m": {
+  "min": [
+   -1.81,
+   -4.2339,
+   0.0
+  ],
+  "max": [
+   1.81,
+   5.234,
+   4.515
+  ],
+  "size": [
+   3.62,
+   9.4679,
+   4.515
+  ]
+ },
+ "audit": {
+  "verdict": "pass",
+  "self_intersections": 0,
+  "boundary_edges": 0,
+  "nonmanifold_edges": 0,
+  "degenerate_faces": 0,
+  "normals_inverted": 0
+ },
+ "rig": {
+  "hierarchy": {
+   "LocoRoot": [
+    {
+     "name": "LocoRoot",
+     "type": "EMPTY",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Cab",
+     "type": "EMPTY",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "BrakeWheel",
+     "type": "MESH",
+     "local_pos_m": [
+      0.76,
+      3.62,
+      2.52
+     ]
+    },
+    {
+     "name": "CabDoor_L",
+     "type": "MESH",
+     "local_pos_m": [
+      -1.5775,
+      3.5,
+      2.54
+     ]
+    },
+    {
+     "name": "CabDoor_R",
+     "type": "MESH",
+     "local_pos_m": [
+      1.5775,
+      3.5,
+      2.54
+     ]
+    },
+    {
+     "name": "FireboxDoor_L",
+     "type": "MESH",
+     "local_pos_m": [
+      -0.23,
+      2.0315,
+      2.24
+     ]
+    },
+    {
+     "name": "FireboxDoor_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.23,
+      2.0315,
+      2.24
+     ]
+    },
+    {
+     "name": "FireboxPedal",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      2.565,
+      1.526
+     ]
+    },
+    {
+     "name": "Reverser_Lever",
+     "type": "MESH",
+     "local_pos_m": [
+      0.62,
+      2.6,
+      1.56
+     ]
+    },
+    {
+     "name": "Sander_Rod",
+     "type": "MESH",
+     "local_pos_m": [
+      -0.82,
+      2.35,
+      3.3
+     ]
+    },
+    {
+     "name": "Throttle_Lever",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      2.045,
+      3.05
+     ]
+    },
+    {
+     "name": "Whistle_Rod",
+     "type": "MESH",
+     "local_pos_m": [
+      -0.52,
+      2.45,
+      3.4
+     ]
+    },
+    {
+     "name": "Chassis",
+     "type": "EMPTY",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-backhead_edge_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-backhead_edge_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-backhead_pipe_0",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-backhead_pipe_1",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-backhead_plate",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-brake_column",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-brake_hub",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-brake_spoke_0",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-brake_spoke_1",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-brake_spoke_2",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-brake_spoke_3",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-brake_spokeB_0",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-brake_spokeB_1",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-coal_baffle",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-coal_bed",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-coal_chunk_0",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-coal_chunk_1",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-coal_chunk_2",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-coal_chunk_3",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-coal_chunk_4",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-coal_chunk_5",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-coal_chunk_6",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-coal_chunk_7",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-coal_chunk_8",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-coal_fire",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-coal_hatch",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-fb_brick_bot",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-fb_brick_front",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-fb_brick_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-fb_brick_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-fb_brick_top",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-firedoor_frame_bot",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-firedoor_frame_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-firedoor_frame_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-firedoor_frame_top",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-firedoor_hinge_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-firedoor_hinge_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-firedoor_pedal_hinge",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-firehole_sleeve_bot",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-firehole_sleeve_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-firehole_sleeve_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-firehole_sleeve_top",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-foot_plate",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-gauge_0",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-gauge_1",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-gauge_face_0",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-gauge_face_1",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-gauge_needle_0",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-gauge_needle_1",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-grate_0",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-grate_1",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-grate_2",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-grate_3",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-grate_4",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-nameplate",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-reverser_base",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-reverser_knob",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-reverser_link",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-reverser_quadrant",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-sander_handle",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-seat_back_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-seat_back_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-seat_base_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-seat_base_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-seat_cushion_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-seat_cushion_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-steam_valve",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-steam_valve_stem",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-throttle_knob",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-throttle_latch",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-throttle_mount",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-water_gauge",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-water_gauge_cap_2140",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-water_gauge_cap_2760",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "FWD-whistle_handle",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-axlebox_L1",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-axlebox_L2",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-axlebox_L3",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-axlebox_R1",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-axlebox_R2",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-axlebox_R3",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-bell",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-bell_bracket",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-bell_top",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-boiler",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-boiler_band_0",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-boiler_band_1",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-boiler_band_2",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-boiler_saddle_0",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-boiler_saddle_1",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-buffer_beam",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-buffer_bracket_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-buffer_bracket_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-buffer_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-buffer_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cab_bwall_header",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cab_bwall_low_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cab_bwall_low_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cab_bwall_up_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cab_bwall_up_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cab_door_lintel_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cab_door_lintel_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cab_door_sill_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cab_door_sill_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cab_floor",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cab_fwall_header",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cab_fwall_high_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cab_fwall_high_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cab_fwall_low_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cab_fwall_low_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cab_fwall_sill",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cab_grab_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cab_grab_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cab_post_front_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cab_post_front_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cab_post_mid_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cab_post_mid_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cab_post_rear_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cab_post_rear_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cab_roof",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cab_skirt",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cab_wall_low_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cab_wall_low_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cab_wall_top_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cab_wall_top_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-chimney",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-chimney_base",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-chimney_cap",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-chimney_lip",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-coupler",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-coupler_pin",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-crankpin_L1",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-crankpin_L2",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-crankpin_L3",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-crankpin_R1",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-crankpin_R2",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-crankpin_R3",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cyl_band_L0",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cyl_band_L1",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cyl_band_L2",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cyl_band_R0",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cyl_band_R1",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cyl_band_R2",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cyl_cap_L_back",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cyl_cap_L_front",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cyl_cap_R_back",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cyl_cap_R_front",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cyl_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-cyl_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-dome",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-dome_base",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-dome_cap",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-dome_lever",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-firebox_bottom",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-firebox_front",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-firebox_side_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-firebox_side_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-firebox_top",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-frame_beam_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-frame_beam_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-frame_cross_0",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-frame_cross_1",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-frame_cross_2",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-frame_cross_3",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-handrail_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-handrail_post_L0",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-handrail_post_L1",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-handrail_post_L2",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-handrail_post_L3",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-handrail_post_L4",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-handrail_post_R0",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-handrail_post_R1",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-handrail_post_R2",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-handrail_post_R3",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-handrail_post_R4",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-handrail_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-head_dome",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-headlamp_base",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-headlamp_bezel",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-headlamp_body",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-headlamp_lens",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-headlamp_top",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-lead_axlebox_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-lead_axlebox_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-lead_spring_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-lead_spring_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-number_plate_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-number_plate_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-pilot_bar_0",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-pilot_bar_1",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-pilot_bar_2",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-pilot_bar_3",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-pilot_bar_4",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-pilot_bar_5",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-pilot_bar_6",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-pilot_brace_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-pilot_brace_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-pilot_header",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-pilot_plate",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-rb_bracket_L0",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-rb_bracket_L1",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-rb_bracket_L2",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-rb_bracket_R0",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-rb_bracket_R1",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-rb_bracket_R2",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-rear_buffer_beam",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-rear_coupler",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-rear_coupler_pin",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-rear_frame_tie_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-rear_frame_tie_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-rear_platform",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-rod_bigend_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-rod_bigend_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-running_board_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-running_board_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-sandbox",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-sandbox_cap",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-sandpipe_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-sandpipe_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-smokebox",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-smokebox_door",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-smokebox_door_hub",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-smokebox_handle",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-smokebox_rim",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-spring_L1",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-spring_L2",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-spring_L3",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-spring_R1",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-spring_R2",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-spring_R3",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-steampipe_d_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-steampipe_d_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-steampipe_v_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-steampipe_v_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-step_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-step_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-step_stand_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-step_stand_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-valvechest_L",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "GEO-valvechest_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "ValveGear",
+     "type": "EMPTY",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "Crosshead_L",
+     "type": "MESH",
+     "local_pos_m": [
+      -0.83,
+      -1.75,
+      0.98
+     ]
+    },
+    {
+     "name": "Crosshead_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.83,
+      -1.75,
+      0.98
+     ]
+    },
+    {
+     "name": "RodCoupling_L",
+     "type": "MESH",
+     "local_pos_m": [
+      -0.83,
+      -1.75,
+      0.98
+     ]
+    },
+    {
+     "name": "RodCoupling_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.83,
+      -1.75,
+      0.98
+     ]
+    },
+    {
+     "name": "RodMain_L",
+     "type": "MESH",
+     "local_pos_m": [
+      -0.83,
+      -1.75,
+      0.98
+     ]
+    },
+    {
+     "name": "RodMain_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.83,
+      -1.75,
+      0.98
+     ]
+    },
+    {
+     "name": "RodPiston_L",
+     "type": "MESH",
+     "local_pos_m": [
+      -0.83,
+      -2.44,
+      0.98
+     ]
+    },
+    {
+     "name": "RodPiston_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.83,
+      -2.44,
+      0.98
+     ]
+    },
+    {
+     "name": "Wheels",
+     "type": "EMPTY",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "WheelDriver_L1",
+     "type": "MESH",
+     "local_pos_m": [
+      -0.7175,
+      -1.75,
+      0.76
+     ]
+    },
+    {
+     "name": "WheelDriver_L2",
+     "type": "MESH",
+     "local_pos_m": [
+      -0.7175,
+      0.0,
+      0.76
+     ]
+    },
+    {
+     "name": "WheelDriver_L3",
+     "type": "MESH",
+     "local_pos_m": [
+      -0.7175,
+      1.75,
+      0.76
+     ]
+    },
+    {
+     "name": "WheelDriver_R1",
+     "type": "MESH",
+     "local_pos_m": [
+      0.7175,
+      -1.75,
+      0.76
+     ]
+    },
+    {
+     "name": "WheelDriver_R2",
+     "type": "MESH",
+     "local_pos_m": [
+      0.7175,
+      0.0,
+      0.76
+     ]
+    },
+    {
+     "name": "WheelDriver_R3",
+     "type": "MESH",
+     "local_pos_m": [
+      0.7175,
+      1.75,
+      0.76
+     ]
+    },
+    {
+     "name": "WheelLead_L",
+     "type": "MESH",
+     "local_pos_m": [
+      -0.7175,
+      -3.35,
+      0.43
+     ]
+    },
+    {
+     "name": "WheelLead_R",
+     "type": "MESH",
+     "local_pos_m": [
+      0.7175,
+      -3.35,
+      0.43
+     ]
+    }
+   ]
+  }
+ },
+ "files": {
+  "steam_loco_rigged.fbx": {
+   "bytes": 914044,
+   "md5": "8e5380c209dcb9b0531e78d82b9faa53"
+  },
+  "steam_loco.glb": {
+   "bytes": 649424,
+   "md5": "a238094112341f446edfb47cab86034f"
+  }
+ }
+}

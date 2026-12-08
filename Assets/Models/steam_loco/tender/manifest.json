@@ -1,0 +1,1020 @@
+{
+ "name": "steam_tender_lowpoly_rigged",
+ "units": "m",
+ "forward_axis_blender": "-Y",
+ "up_axis_blender": "+Z",
+ "unity_expected": {
+  "forward": "+Z",
+  "up": "+Y",
+  "scale": "1 unit = 1 m"
+ },
+ "origin": "前车钩端面中心 (0,0,0)；Z=0 为落地面，车钩高 0.76m",
+ "coupling_to_loco": {
+  "note": "机车车头朝 -Y，煤水车主体沿 +Y 展开；把 TenderRoot 放到机车后车钩点即可拼车",
+  "loco_rear_coupler_blender_m": [
+   0.0,
+   4.1,
+   0.76
+  ]
+ },
+ "objects": 84,
+ "empties": 4,
+ "tris": 2240,
+ "materials": [
+  "M-black",
+  "M-brass",
+  "M-iron",
+  "M-maroon",
+  "M-paint",
+  "M-steel",
+  "M-wood"
+ ],
+ "bbox_m": {
+  "min": [
+   -1.79,
+   -0.174,
+   0.0115
+  ],
+  "max": [
+   1.79,
+   6.874,
+   3.42
+  ],
+  "size": [
+   3.58,
+   7.048,
+   3.4085
+  ]
+ },
+ "movable": [
+  {
+   "name": "TenderWheel_L1",
+   "group": "Wheels",
+   "pivot_mm": [
+    -717.5,
+    1150.0,
+    460.0
+   ]
+  },
+  {
+   "name": "TenderWheel_L2",
+   "group": "Wheels",
+   "pivot_mm": [
+    -717.5,
+    3125.0,
+    460.0
+   ]
+  },
+  {
+   "name": "TenderWheel_L3",
+   "group": "Wheels",
+   "pivot_mm": [
+    -717.5,
+    5100.0,
+    460.0
+   ]
+  },
+  {
+   "name": "TenderWheel_R1",
+   "group": "Wheels",
+   "pivot_mm": [
+    717.5,
+    1150.0,
+    460.0
+   ]
+  },
+  {
+   "name": "TenderWheel_R2",
+   "group": "Wheels",
+   "pivot_mm": [
+    717.5,
+    3125.0,
+    460.0
+   ]
+  },
+  {
+   "name": "TenderWheel_R3",
+   "group": "Wheels",
+   "pivot_mm": [
+    717.5,
+    5100.0,
+    460.0
+   ]
+  },
+  {
+   "name": "TenderHatch_1",
+   "group": "Hatch",
+   "pivot_mm": [
+    0.0,
+    3910.0,
+    2710.0
+   ]
+  },
+  {
+   "name": "TenderHatch_2",
+   "group": "Hatch",
+   "pivot_mm": [
+    0.0,
+    5210.0,
+    2710.0
+   ]
+  }
+ ],
+ "missing": [],
+ "hierarchy": {
+  "TenderRoot": {
+   "name": "TenderRoot",
+   "type": "EMPTY",
+   "local_pos_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "children": [
+    {
+     "name": "Chassis",
+     "type": "EMPTY",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "children": [
+      {
+       "name": "TND-axlebox_L1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-axlebox_L2",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-axlebox_L3",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-axlebox_R1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-axlebox_R2",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-axlebox_R3",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-axlecov_L1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-axlecov_L2",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-axlecov_L3",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-axlecov_R1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-axlecov_R2",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-axlecov_R3",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-bufbracket_front_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-bufbracket_front_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-bufbracket_rear_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-bufbracket_rear_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-buffer_beam_front",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-buffer_beam_rear",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-bunker_back",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-bunker_front",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-bunker_lip_b",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-bunker_lip_f",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-bunker_lip_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-bunker_lip_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-bunker_side_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-bunker_side_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-coal_pile",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-coupler_front",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-coupler_pin_front",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-coupler_pin_rear",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-coupler_rear",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-end_beam_front",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-end_beam_rear",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-frame_beam_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-frame_beam_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-frame_cross_0",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-frame_cross_1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-frame_cross_2",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-frame_floor",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-handrail_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-handrail_post_L0",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-handrail_post_L1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-handrail_post_L2",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-handrail_post_L3",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-handrail_post_R0",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-handrail_post_R1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-handrail_post_R2",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-handrail_post_R3",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-handrail_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-hatch_knob_0",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-hatch_knob_1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-spring_hanger_L1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-spring_hanger_L2",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-spring_hanger_L3",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-spring_hanger_R1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-spring_hanger_R2",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-spring_hanger_R3",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-spring_L1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-spring_L2",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-spring_L3",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-spring_R1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-spring_R2",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-spring_R3",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-step_L0",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-step_L1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-step_R0",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-step_R1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-step_stand_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-step_stand_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-tank",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-tank_rear",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-tank_rib_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-tank_rib_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-tank_roof",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-toolbox",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "TND-toolbox_lid",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      }
+     ]
+    },
+    {
+     "name": "Hatch",
+     "type": "EMPTY",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "children": [
+      {
+       "name": "TenderHatch_1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        3.91,
+        2.71
+       ],
+       "children": []
+      },
+      {
+       "name": "TenderHatch_2",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        5.21,
+        2.71
+       ],
+       "children": []
+      }
+     ]
+    },
+    {
+     "name": "Wheels",
+     "type": "EMPTY",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "children": [
+      {
+       "name": "TenderWheel_L1",
+       "type": "MESH",
+       "local_pos_m": [
+        -0.7175,
+        1.15,
+        0.46
+       ],
+       "children": []
+      },
+      {
+       "name": "TenderWheel_L2",
+       "type": "MESH",
+       "local_pos_m": [
+        -0.7175,
+        3.125,
+        0.46
+       ],
+       "children": []
+      },
+      {
+       "name": "TenderWheel_L3",
+       "type": "MESH",
+       "local_pos_m": [
+        -0.7175,
+        5.1,
+        0.46
+       ],
+       "children": []
+      },
+      {
+       "name": "TenderWheel_R1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.7175,
+        1.15,
+        0.46
+       ],
+       "children": []
+      },
+      {
+       "name": "TenderWheel_R2",
+       "type": "MESH",
+       "local_pos_m": [
+        0.7175,
+        3.125,
+        0.46
+       ],
+       "children": []
+      },
+      {
+       "name": "TenderWheel_R3",
+       "type": "MESH",
+       "local_pos_m": [
+        0.7175,
+        5.1,
+        0.46
+       ],
+       "children": []
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "files": {
+  "tender_rigged.fbx": {
+   "bytes": 299164,
+   "md5": "819131bd89c80c974e12c3db4c3d25a1"
+  },
+  "tender.glb": {
+   "bytes": 201748,
+   "md5": "5f672a0efe241d6184c89e12b87d8f4d"
+  }
+ }
+}

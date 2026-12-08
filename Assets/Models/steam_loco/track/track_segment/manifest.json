@@ -1,0 +1,85 @@
+{
+ "name": "straight_track_segment_lowpoly",
+ "units": "m",
+ "forward_axis_blender": "-Y",
+ "up_axis_blender": "+Z",
+ "unity_expected": {
+  "forward": "+Z",
+  "up": "+Y",
+  "scale": "1 unit = 1 m"
+ },
+ "origin": "轨道中心线 × 轨面（Z=0 即轨面）",
+ "attach_to_station": {
+  "position": [
+   0.0,
+   0.0,
+   0.14
+  ],
+  "note": "站台轨面在 Z=0.14，预制体原点是轨面，所以放 (0,0,0.14) 就对齐了"
+ },
+ "tile": {
+  "length_m": 10.24,
+  "next_offset": [
+   0.0,
+   10.24,
+   0.0
+  ],
+  "note": "段长 10.24 = 0.64×16；段末枕木留空，下一段首根补上，间距恒为 0.64"
+ },
+ "mirror_for_second_line": {
+  "transform": "scale.x = -1（或绕 Z 轴 180° 后整体镜像 X）",
+  "note": "防护网只做了 +X 侧；镜像后即得另一条线的外侧防护网"
+ },
+ "profile_mm": {
+  "rail_top": 0.0,
+  "rail_bottom": -176.0,
+  "rail_gauge_center": 717.5,
+  "sleeper": [
+   -376.0,
+   -176.0
+  ],
+  "ballast_top": -200.0,
+  "ballast_bottom": -500.0,
+  "ballast_width_top": 3100.0,
+  "ballast_width_bottom": 3900.0,
+  "ground": -500.0,
+  "fence_x": 2200.0,
+  "fence_height": 1800.0
+ },
+ "objects": 15,
+ "empties": 4,
+ "tris": 472,
+ "materials": [
+  "M-gravel",
+  "M-soil",
+  "M-steel",
+  "M-wood"
+ ],
+ "bbox_m": {
+  "min": [
+   -4.1,
+   -0.13,
+   -0.7
+  ],
+  "max": [
+   4.1,
+   10.2443,
+   1.3
+  ],
+  "size": [
+   8.2,
+   10.3743,
+   2.0
+  ]
+ },
+ "files": {
+  "track_segment.fbx": {
+   "bytes": 74300,
+   "md5": "70d072601e98138ab9a14ca38318daf0"
+  },
+  "track_segment.glb": {
+   "bytes": 415704,
+   "md5": "80ebee4347512e1d8e1b67e58981c055"
+  }
+ }
+}

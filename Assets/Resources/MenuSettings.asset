@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24af64670b0d2fc4fa43ed7afbf54474, type: 3}
+  m_Name: MenuSettings
+  m_EditorClassIdentifier: Assembly-CSharp::BrokenTracks.Menu.MenuSettings
+  gameTitle: Broken Tracks
+  versionLabel: v0.1
+  showVersionLabel: 1
+  defaultPlayerName: Player
+  defaultAddress: 127.0.0.1
+  defaultPort: 
+  maxNameLength: 16
+  portMin: 1024
+  portMax: 65535
+  enableSinglePlayer: 1
+  enableHost: 1
+  enableJoin: 1
+  minPlayersToStart: 1
+  requireAllReady: 0
+  gameSceneName: SampleScene
+  menuSceneName: MainMenu
+  maxDiscoveryEntries: 6
+  showVersionInDiscovery: 1
+  netSettings: {fileID: 0}

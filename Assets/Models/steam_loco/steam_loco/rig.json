@@ -1,0 +1,247 @@
+{
+ "root": "LocoRoot",
+ "groups": {
+  "Chassis": 240,
+  "Wheels": 8,
+  "ValveGear": 8,
+  "Cab": 10
+ },
+ "movable": [
+  {
+   "name": "WheelDriver_L1",
+   "group": "Wheels",
+   "pivot_mm": [
+    -717.5,
+    -1750.0,
+    760.0
+   ]
+  },
+  {
+   "name": "WheelDriver_L2",
+   "group": "Wheels",
+   "pivot_mm": [
+    -717.5,
+    0.0,
+    760.0
+   ]
+  },
+  {
+   "name": "WheelDriver_L3",
+   "group": "Wheels",
+   "pivot_mm": [
+    -717.5,
+    1750.0,
+    760.0
+   ]
+  },
+  {
+   "name": "WheelDriver_R1",
+   "group": "Wheels",
+   "pivot_mm": [
+    717.5,
+    -1750.0,
+    760.0
+   ]
+  },
+  {
+   "name": "WheelDriver_R2",
+   "group": "Wheels",
+   "pivot_mm": [
+    717.5,
+    0.0,
+    760.0
+   ]
+  },
+  {
+   "name": "WheelDriver_R3",
+   "group": "Wheels",
+   "pivot_mm": [
+    717.5,
+    1750.0,
+    760.0
+   ]
+  },
+  {
+   "name": "WheelLead_L",
+   "group": "Wheels",
+   "pivot_mm": [
+    -717.5,
+    -3350.0,
+    430.0
+   ]
+  },
+  {
+   "name": "WheelLead_R",
+   "group": "Wheels",
+   "pivot_mm": [
+    717.5,
+    -3350.0,
+    430.0
+   ]
+  },
+  {
+   "name": "RodCoupling_L",
+   "group": "ValveGear",
+   "pivot_mm": [
+    -830.0,
+    -1750.0,
+    980.0
+   ]
+  },
+  {
+   "name": "RodMain_L",
+   "group": "ValveGear",
+   "pivot_mm": [
+    -830.0,
+    -1750.0,
+    980.0
+   ]
+  },
+  {
+   "name": "RodPiston_L",
+   "group": "ValveGear",
+   "pivot_mm": [
+    -830.0,
+    -2440.0,
+    980.0
+   ]
+  },
+  {
+   "name": "Crosshead_L",
+   "group": "ValveGear",
+   "pivot_mm": [
+    -830.0,
+    -1750.0,
+    980.0
+   ]
+  },
+  {
+   "name": "RodCoupling_R",
+   "group": "ValveGear",
+   "pivot_mm": [
+    830.0,
+    -1750.0,
+    980.0
+   ]
+  },
+  {
+   "name": "RodMain_R",
+   "group": "ValveGear",
+   "pivot_mm": [
+    830.0,
+    -1750.0,
+    980.0
+   ]
+  },
+  {
+   "name": "RodPiston_R",
+   "group": "ValveGear",
+   "pivot_mm": [
+    830.0,
+    -2440.0,
+    980.0
+   ]
+  },
+  {
+   "name": "Crosshead_R",
+   "group": "ValveGear",
+   "pivot_mm": [
+    830.0,
+    -1750.0,
+    980.0
+   ]
+  },
+  {
+   "name": "CabDoor_L",
+   "group": "Cab",
+   "pivot_mm": [
+    -1577.5,
+    3500.0,
+    2540.0
+   ]
+  },
+  {
+   "name": "CabDoor_R",
+   "group": "Cab",
+   "pivot_mm": [
+    1577.5,
+    3500.0,
+    2540.0
+   ]
+  },
+  {
+   "name": "FireboxDoor_L",
+   "group": "Cab",
+   "pivot_mm": [
+    -230.0,
+    2031.5,
+    2240.0
+   ]
+  },
+  {
+   "name": "FireboxDoor_R",
+   "group": "Cab",
+   "pivot_mm": [
+    230.0,
+    2031.5,
+    2240.0
+   ]
+  },
+  {
+   "name": "FireboxPedal",
+   "group": "Cab",
+   "pivot_mm": [
+    0.0,
+    2565.0,
+    1526.0
+   ]
+  },
+  {
+   "name": "Reverser_Lever",
+   "group": "Cab",
+   "pivot_mm": [
+    620.0,
+    2600.0,
+    1560.0
+   ]
+  },
+  {
+   "name": "Throttle_Lever",
+   "group": "Cab",
+   "pivot_mm": [
+    0.0,
+    2045.0,
+    3050.0
+   ]
+  },
+  {
+   "name": "BrakeWheel",
+   "group": "Cab",
+   "pivot_mm": [
+    760.0,
+    3620.0,
+    2520.0
+   ]
+  },
+  {
+   "name": "Whistle_Rod",
+   "group": "Cab",
+   "pivot_mm": [
+    -520.0,
+    2450.0,
+    3400.0
+   ]
+  },
+  {
+   "name": "Sander_Rod",
+   "group": "Cab",
+   "pivot_mm": [
+    -820.0,
+    2350.0,
+    3300.0
+   ]
+  }
+ ],
+ "missing": [],
+ "mesh_total": 266
+}

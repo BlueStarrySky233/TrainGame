@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8145d8953b949cc49858688f2aa0f49a, type: 3}
+  m_Name: TrackProfile
+  m_EditorClassIdentifier: Assembly-CSharp::BrokenTracks.TrackProfile
+  sampleStep: 0.5
+  tightCurveRadius: 120
+  tightCurveStep: 0.25
+  straightRadius: 2000
+  straightStep: 4
+  gauge: 1.38
+  railHeadWidth: 0.072
+  railHeight: 0.176
+  railFootWidth: 0.18
+  railWebWidth: 0.04
+  railHeadDepth: 0.045
+  railFootDepth: 0.04
+  ballastTopHalfWidth: 1.5
+  ballastBottomHalfWidth: 1.811
+  ballastTopY: -0.2
+  ballastHeight: 0.3
+  sleeperSpacing: 0.616
+  sleeperSize: {x: 2.576, y: 0.2, z: 0.26}
+  sleeperSink: 0
+  includeFence: 1
+  fenceAlignToGround: 1
+  fenceGroundHalfWidth: 8.5
+  fenceEdgeMargin: 0.3
+  fenceOffset: -2.2
+  fenceTopY: 1.23
+  fenceTopSize: {x: 0.066, y: 0.076}
+  fenceMidY: 0.31
+  fenceMidSize: {x: 0.048, y: 0.056}
+  fencePostSpacing: 2.56
+  fencePostSize: {x: 0.095, y: 1.8, z: 0.11}
+  fencePostCenterY: 0.4
+  includeGround: 0
+  groundWidth: 8.2
+  groundHeight: 0.2
+  groundCenterY: -0.6
+  railMaterial: {fileID: 2100000, guid: 31308a982b7ed8f4db9149e984c77543, type: 2}
+  ballastMaterial: {fileID: 2100000, guid: aad58c64acc17514aa8238e179390d49, type: 2}
+  sleeperMaterial: {fileID: 2100000, guid: 847fe65c941fb0d4db321e62984b8e52, type: 2}
+  allowTrackThroughStation: 1
+  hideFencesInStations: 1
+  stationFenceMargin: 0
+  enableSecondTrack: 1
+  trackSpacing: 4.2
+  castShadows: 1
+  receiveShadows: 1
+  vertexColor: {r: 0.8745098, g: 0.8745098, b: 0.8745098, a: 1}
+  uvPerMeter: 0.0005

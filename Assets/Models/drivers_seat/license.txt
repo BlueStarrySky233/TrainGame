@@ -1,0 +1,11 @@
+Model Information:
+* title:	Classic Bucket Seat
+* source:	https://sketchfab.com/3d-models/classic-bucket-seat-420a9dd52a814ccaa84c43cd42a09c38
+* author:	Kryox Shade (https://sketchfab.com/kryoxshade)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Classic Bucket Seat" (https://sketchfab.com/3d-models/classic-bucket-seat-420a9dd52a814ccaa84c43cd42a09c38) by Kryox Shade (https://sketchfab.com/kryoxshade) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

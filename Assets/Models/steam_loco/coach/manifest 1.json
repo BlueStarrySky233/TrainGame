@@ -1,0 +1,2132 @@
+{
+ "name": "passenger_coach_lowpoly_rigged",
+ "units": "m",
+ "forward_axis_blender": "-Y",
+ "up_axis_blender": "+Z",
+ "unity_expected": {
+  "forward": "+Z",
+  "up": "+Y",
+  "scale": "1 unit = 1 m"
+ },
+ "origin": "前车钩端面中心 (0,0,0)；Z=0 轨面，车钩高 0.76m",
+ "couplers": {
+  "front_empty": "CouplerFront",
+  "rear_empty": "CouplerRear",
+  "rear_offset_m": 11.7,
+  "note": "与前两台车同一口径：车钩高 0.76m，后端对齐点在后车钩端面"
+ },
+ "chaining": {
+  "behind_tender": "localPosition = (0, 0, -4.20)",
+  "each_next_coach": "localPosition = (0, 0, -11.70)"
+ },
+ "objects": 190,
+ "empties": 7,
+ "tris": 3944,
+ "materials": [
+  "M-brass",
+  "M-fire",
+  "M-glass",
+  "M-iron",
+  "M-maroon",
+  "M-steel",
+  "M-wood"
+ ],
+ "bbox_m": {
+  "min": [
+   -1.67,
+   -0.174,
+   0.0115
+  ],
+  "max": [
+   1.67,
+   11.874,
+   4.625
+  ],
+  "size": [
+   3.34,
+   12.048,
+   4.6135
+  ]
+ },
+ "movable": [
+  {
+   "name": "Bogie_1",
+   "kind": "bogie_swing",
+   "pivot_mm": [
+    0.0,
+    2900.0,
+    810.0
+   ],
+   "children": 20
+  },
+  {
+   "name": "Bogie_2",
+   "kind": "bogie_swing",
+   "pivot_mm": [
+    0.0,
+    8900.0,
+    810.0
+   ],
+   "children": 20
+  },
+  {
+   "name": "Wheel_1A",
+   "kind": "wheel_spin",
+   "pivot_mm": [
+    -690.0,
+    2000.0,
+    460.0
+   ]
+  },
+  {
+   "name": "Wheel_1B",
+   "kind": "wheel_spin",
+   "pivot_mm": [
+    690.0,
+    2000.0,
+    460.0
+   ]
+  },
+  {
+   "name": "Wheel_1C",
+   "kind": "wheel_spin",
+   "pivot_mm": [
+    -690.0,
+    3800.0,
+    460.0
+   ]
+  },
+  {
+   "name": "Wheel_1D",
+   "kind": "wheel_spin",
+   "pivot_mm": [
+    690.0,
+    3800.0,
+    460.0
+   ]
+  },
+  {
+   "name": "Wheel_2A",
+   "kind": "wheel_spin",
+   "pivot_mm": [
+    -690.0,
+    8000.0,
+    460.0
+   ]
+  },
+  {
+   "name": "Wheel_2B",
+   "kind": "wheel_spin",
+   "pivot_mm": [
+    690.0,
+    8000.0,
+    460.0
+   ]
+  },
+  {
+   "name": "Wheel_2C",
+   "kind": "wheel_spin",
+   "pivot_mm": [
+    -690.0,
+    9800.0,
+    460.0
+   ]
+  },
+  {
+   "name": "Wheel_2D",
+   "kind": "wheel_spin",
+   "pivot_mm": [
+    690.0,
+    9800.0,
+    460.0
+   ]
+  }
+ ],
+ "hierarchy": {
+  "CoachRoot": {
+   "name": "CoachRoot",
+   "type": "EMPTY",
+   "local_pos_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "children": [
+    {
+     "name": "Bogies",
+     "type": "EMPTY",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "children": [
+      {
+       "name": "Bogie_1",
+       "type": "EMPTY",
+       "local_pos_m": [
+        0.0,
+        2.9,
+        0.81
+       ],
+       "children": [
+        {
+         "name": "Bogie1_axlebox_AL",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie1_axlebox_AR",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie1_axlebox_BL",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie1_axlebox_BR",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie1_axlecap_AL",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie1_axlecap_AR",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie1_axlecap_BL",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie1_axlecap_BR",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie1_bolster_A",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie1_bolster_B",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie1_side_end_LA",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie1_side_end_LB",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie1_side_end_RA",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie1_side_end_RB",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie1_side_L",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie1_side_R",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie1_spring_AL",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie1_spring_AR",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie1_spring_BL",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie1_spring_BR",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Wheel_1A",
+         "type": "MESH",
+         "local_pos_m": [
+          -0.69,
+          2.0,
+          0.46
+         ],
+         "children": []
+        },
+        {
+         "name": "Wheel_1B",
+         "type": "MESH",
+         "local_pos_m": [
+          0.69,
+          2.0,
+          0.46
+         ],
+         "children": []
+        },
+        {
+         "name": "Wheel_1C",
+         "type": "MESH",
+         "local_pos_m": [
+          -0.69,
+          3.8,
+          0.46
+         ],
+         "children": []
+        },
+        {
+         "name": "Wheel_1D",
+         "type": "MESH",
+         "local_pos_m": [
+          0.69,
+          3.8,
+          0.46
+         ],
+         "children": []
+        }
+       ]
+      },
+      {
+       "name": "Bogie_2",
+       "type": "EMPTY",
+       "local_pos_m": [
+        0.0,
+        8.9,
+        0.81
+       ],
+       "children": [
+        {
+         "name": "Bogie2_axlebox_AL",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie2_axlebox_AR",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie2_axlebox_BL",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie2_axlebox_BR",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie2_axlecap_AL",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie2_axlecap_AR",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie2_axlecap_BL",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie2_axlecap_BR",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie2_bolster_A",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie2_bolster_B",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie2_side_end_LA",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie2_side_end_LB",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie2_side_end_RA",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie2_side_end_RB",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie2_side_L",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie2_side_R",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie2_spring_AL",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie2_spring_AR",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie2_spring_BL",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Bogie2_spring_BR",
+         "type": "MESH",
+         "local_pos_m": [
+          0.0,
+          0.0,
+          0.0
+         ],
+         "children": []
+        },
+        {
+         "name": "Wheel_2A",
+         "type": "MESH",
+         "local_pos_m": [
+          -0.69,
+          8.0,
+          0.46
+         ],
+         "children": []
+        },
+        {
+         "name": "Wheel_2B",
+         "type": "MESH",
+         "local_pos_m": [
+          0.69,
+          8.0,
+          0.46
+         ],
+         "children": []
+        },
+        {
+         "name": "Wheel_2C",
+         "type": "MESH",
+         "local_pos_m": [
+          -0.69,
+          9.8,
+          0.46
+         ],
+         "children": []
+        },
+        {
+         "name": "Wheel_2D",
+         "type": "MESH",
+         "local_pos_m": [
+          0.69,
+          9.8,
+          0.46
+         ],
+         "children": []
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Chassis",
+     "type": "EMPTY",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "children": [
+      {
+       "name": "COA-bufbracket_front_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-bufbracket_front_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-bufbracket_rear_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-bufbracket_rear_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-buffer_beam_front",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-buffer_beam_rear",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-coupler_front",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-coupler_pin_front",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-coupler_pin_rear",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-coupler_rear",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-door_lintel_L0",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-door_lintel_L1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-door_lintel_R0",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-door_lintel_R1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-end_beam_front",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-end_beam_rear",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-endwall_front_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-endwall_front_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-endwall_front_top",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-endwall_rear_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-endwall_rear_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-endwall_rear_top",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-floor",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-glass_0_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-glass_0_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-glass_1_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-glass_1_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-glass_2_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-glass_2_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-glass_3_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-glass_3_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-glass_4_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-glass_4_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-glass_5_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-glass_5_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-glass_6_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-glass_6_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-glass_7_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-glass_7_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-platform_front",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-platform_rear",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-rail_bar_front",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-rail_bar_rear",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-rail_post_front_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-rail_post_front_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-rail_post_rear_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-rail_post_rear_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-roof_mid",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-roof_side_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-roof_side_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-roof_vent_0",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-roof_vent_1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-roof_vent_2",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-roofcap_front",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-roofcap_rear",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-side_endF_L0",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-side_endF_L1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-side_endF_R0",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-side_endF_R1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-side_endR_L0",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-side_endR_L1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-side_endR_R0",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-side_endR_R1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-side_low_L0",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-side_low_L1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-side_low_L2",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-side_low_R0",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-side_low_R1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-side_low_R2",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-side_up_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-side_up_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-step_brk_L0",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-step_brk_L1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-step_brk_R0",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-step_brk_R1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-step_hang_L0",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-step_hang_L1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-step_hang_R0",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-step_hang_R1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-step_hi_L0",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-step_hi_L1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-step_hi_R0",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-step_hi_R1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-step_lo_L0",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-step_lo_L1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-step_lo_R0",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-step_lo_R1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-underframe_beam_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-underframe_beam_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-underframe_cross_0",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-underframe_cross_1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-underframe_cross_2",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-underframe_cross_3",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-underframe_cross_4",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-waist_L0",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-waist_L1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-waist_L2",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-waist_R0",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-waist_R1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-waist_R2",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-winpost_0_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-winpost_0_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-winpost_1_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-winpost_1_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-winpost_2_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-winpost_2_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-winpost_3_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-winpost_3_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-winpost_4_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-winpost_4_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-winpost_5_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-winpost_5_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-winpost_6_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-winpost_6_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-winpost_7_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-winpost_7_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-winpost_8_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "COA-winpost_8_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "FWD-lamp_body_0",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "FWD-lamp_body_1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "FWD-lamp_body_2",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "FWD-lamp_body_3",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "FWD-lamp_glow_0",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "FWD-lamp_glow_1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "FWD-lamp_glow_2",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "FWD-lamp_glow_3",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "FWD-luggage_brk_L0",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "FWD-luggage_brk_L1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "FWD-luggage_brk_L2",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "FWD-luggage_brk_L3",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "FWD-luggage_brk_L4",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "FWD-luggage_brk_L5",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "FWD-luggage_brk_R0",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "FWD-luggage_brk_R1",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "FWD-luggage_brk_R2",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "FWD-luggage_brk_R3",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "FWD-luggage_brk_R4",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "FWD-luggage_brk_R5",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "FWD-luggage_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "FWD-luggage_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "FWD-window_sill_L",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      },
+      {
+       "name": "FWD-window_sill_R",
+       "type": "MESH",
+       "local_pos_m": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "children": []
+      }
+     ]
+    },
+    {
+     "name": "CouplerFront",
+     "type": "EMPTY",
+     "local_pos_m": [
+      0.0,
+      0.0,
+      0.76
+     ],
+     "children": []
+    },
+    {
+     "name": "CouplerRear",
+     "type": "EMPTY",
+     "local_pos_m": [
+      0.0,
+      11.7,
+      0.76
+     ],
+     "children": []
+    }
+   ]
+  }
+ },
+ "files": {
+  "coach_rigged.fbx": {
+   "bytes": 615548,
+   "md5": "99e50d0a7925018f700d0303987f0a0d"
+  },
+  "coach.glb": {
+   "bytes": 386440,
+   "md5": "86d8a4113e462d604f2102be691b305d"
+  }
+ }
+}

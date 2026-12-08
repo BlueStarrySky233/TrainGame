@@ -1,0 +1,173 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c76833656c367e74b9d764acba4e1700, type: 3}
+  m_Name: EnvironmentSettings
+  m_EditorClassIdentifier: Assembly-CSharp::BrokenTracks.EnvironmentSettings
+  enableGround: 1
+  enableFarGround: 1
+  enableFog: 0
+  flatHalfWidth: 8.5
+  flatDrop: 0.7
+  shoulderHalfWidth: 11
+  shoulderDrop: 0.45
+  stripHalfWidth: 10
+  outerDrop: 1.2
+  groundHeightOffset: 0.2
+  autoCenterOnBothTracks: 1
+  groundCenterOffset: 0
+  sampleStep: 4
+  groundMaterial: {fileID: 2100000, guid: 92afcfcc449fd9c44a86599fd65b2b07, type: 2}
+  groundColor: {r: 0.29, g: 0.31, b: 0.24, a: 1}
+  groundShoreColor: {r: 0.38, g: 0.34, b: 0.26, a: 1}
+  groundShoreMap: {fileID: 0}
+  groundShoreHeight: 1.8
+  groundUvPerMeter: 0.08
+  groundUndulation: 0
+  groundUndulationScale: 26
+  groundUndulationSeed: 0
+  farGroundSize: 4000
+  farGroundDrop: 1.3
+  farGroundY: -0.7
+  farGroundSnap: 50
+  farGroundSegments: 64
+  farGroundUndulation: 100
+  farGroundUndulationDown: 0
+  farGroundUndulationScale: 420
+  farGroundUndulationStart: 50
+  farGroundUndulationFade: 280
+  farGroundCorridorClearance: 70
+  farGroundCorridorBlend: 70
+  farGroundUvPerMeter: 0.4
+  farGroundMaterial: {fileID: 2100000, guid: 64882e15f291df04099d90cb6164ec97, type: 2}
+  farGroundColor: {r: 0.26, g: 0.28, b: 0.23, a: 1}
+  enableBackdrop: 1
+  backdropRings: 3
+  backdropNearRadius: 500
+  backdropRadiusStep: 250
+  backdropHeight: 90
+  backdropHeightStep: 120
+  backdropSegments: 64
+  backdropColor: {r: 0.32, g: 0.38, b: 0.42, a: 1}
+  backdropContrast: 0.45
+  backdropGapHalfAngle: 30
+  backdropGapHeightMin: 0.04
+  backdropGapHeightMax: 0.22
+  backdropGapBlend: 18
+  backdropYawFollow: 0.05
+  backdropMaterial: {fileID: 0}
+  backdropFollowFog: 0
+  backdropBaseY: -3
+  fogDensity: 0.0002
+  fogColorFallback: {r: 0.55, g: 0.58, b: 0.62, a: 1}
+  followWeatherFogColor: 1
+  corridorHalfWidth: 24
+  stationClearance: 25
+  enableProps: 1
+  treePrefabs:
+  - {fileID: 117604, guid: 9469bb1d3aa88ca40aa4079e96a27f8e, type: 3}
+  - {fileID: 151190, guid: a9cc5585b9634a9449920c03ec6bc243, type: 3}
+  - {fileID: 149218, guid: fc05c8bfad7df5a4abe568aca7403b9e, type: 3}
+  - {fileID: 104588, guid: 702740a5e4ac1ee40a1888d3b62faa91, type: 3}
+  - {fileID: 198980, guid: 55ca4401075700d46a23ae8179a79579, type: 3}
+  - {fileID: 185286, guid: 8ed1fa325ca228645ad26dd6eff14768, type: 3}
+  - {fileID: 182382, guid: 76be61eeff2e7164cb99e1cf8cf0c22b, type: 3}
+  - {fileID: 166966, guid: 78c29697749a6d44e964f9a0cf83d77a, type: 3}
+  - {fileID: 152404, guid: 5037d6ea184d2f640bf78dcf9894a269, type: 3}
+  - {fileID: 115020, guid: a0c53a09e4a37b5409b1248ebce2c376, type: 3}
+  - {fileID: 166856, guid: 99a48108c5a1932488c06e519f6097f4, type: 3}
+  - {fileID: 184622, guid: c7bcf19bbfa57ed4ea9147dff66d5542, type: 3}
+  - {fileID: 111494, guid: 62724a8cd2495b14f930b7129c3bc47b, type: 3}
+  - {fileID: 188972, guid: 7641c7e8354e2c44cab6432d9d2c6d1b, type: 3}
+  - {fileID: 182406, guid: a1d34f7914a1d8148a0ce7262f7ba394, type: 3}
+  - {fileID: 115084, guid: 7c5aafe3fe2c6ef4a9150f7f44653760, type: 3}
+  - {fileID: 127550, guid: 87a6cef862ce2cb4a88c5ca5d5af5d2b, type: 3}
+  - {fileID: 168064, guid: fb8ae0828a555f74996970b8d0495f15, type: 3}
+  - {fileID: 116970, guid: 38ade0ba7c293f14a9b1b610879e9390, type: 3}
+  - {fileID: 159322, guid: b1b1573cfe717c04caad3e631288f7e9, type: 3}
+  - {fileID: 136328, guid: 613b4cc8c589ad8458e792ae21891bef, type: 3}
+  - {fileID: 180214, guid: aec50823ac9be1b45b5778c3b6c0f51a, type: 3}
+  - {fileID: 188992, guid: 11d469914a0208343b39f04223416f9c, type: 3}
+  - {fileID: 147220, guid: 446fc4730aadcd04985c8dafaaf0c501, type: 3}
+  - {fileID: 112728, guid: 069e1e44b643edc4fb4a9d4311a78fb7, type: 3}
+  - {fileID: 151792, guid: 1e4e7284c1efd5f4eb702c799353072c, type: 3}
+  - {fileID: 195476, guid: ec7286e0017272441a3dec9205cb8daf, type: 3}
+  - {fileID: 176282, guid: ac00d368a6864c04791bc85c5567bd51, type: 3}
+  - {fileID: 114672, guid: 98653de49a7044442972e6997c40db16, type: 3}
+  - {fileID: 127928, guid: eed418c5a3c80d448b4cdbe594ebe3c5, type: 3}
+  - {fileID: 2222111361404534124, guid: 88f2fd29f58b9734683512546acec310, type: 3}
+  - {fileID: 4661435515762455780, guid: e289bf5debb17f6459818c207d781953, type: 3}
+  - {fileID: 6941765000743290380, guid: c60edd51c065ceb46b345849a03bc106, type: 3}
+  - {fileID: 2807449429036958551, guid: f0c16f0ea935ea64297ca1d4d55d9746, type: 3}
+  - {fileID: 9069115365609291303, guid: 60f79905accf3b24fa0114b941f1aac0, type: 3}
+  rockPrefabs:
+  - {fileID: 7405846476849542632, guid: c6308cb7062fac34e8e50600086b12a1, type: 3}
+  - {fileID: 5202732821079448320, guid: cebfacc247a640945a2c30b442202fca, type: 3}
+  - {fileID: 4680757731160225450, guid: 0fde05fa0f3321942a21896ff4f0856f, type: 3}
+  - {fileID: 8783306491908617939, guid: f02116c209ecd9e488fc4d2cd8996133, type: 3}
+  - {fileID: 1576488453971893466, guid: a778b631c6253a04899cb31bad047c81, type: 3}
+  bushPrefabs:
+  - {fileID: 4263922822445002727, guid: 3cdafb3c2f54d434894928d72d282874, type: 3}
+  - {fileID: 6239969156481229051, guid: b71b0f8d2f881c743a85228f3030d1cb, type: 3}
+  - {fileID: 38335279662140195, guid: 34d3f526198dae440bb2ce6005d86055, type: 3}
+  grassPrefabs:
+  - {fileID: 5186735023776687486, guid: ac8efb728f1fb9b4092c4df591c827ca, type: 3}
+  - {fileID: 3899520030806763256, guid: 299e7a1cb6456cf4fa6079cf5978df9b, type: 3}
+  - {fileID: 8903058273634794869, guid: f1fc5bb90ac285e4486771552d63bcb8, type: 3}
+  - {fileID: 3356751432538110193, guid: ffbddc4ef9676cc419e81e06aaa836d8, type: 3}
+  propStartLateral: 30
+  propEndLateral: 110
+  cellLength: 20
+  cellLateral: 10
+  treeChance: 0.55
+  rockChance: 0.22
+  bushChance: 0.3
+  grassChance: 0.45
+  propScaleRange: {x: 0.85, y: 1.45}
+  propMaxDrawDistance: 260
+  propCastShadows: 0
+  propSeed: 0
+  enableWater: 1
+  waterMaterial: {fileID: 0}
+  waterColor: {r: 0.16, g: 0.3, b: 0.36, a: 1}
+  waterShallowColor: {r: 0.34, g: 0.6, b: 0.66, a: 1}
+  waterDeepColor: {r: 0.04, g: 0.14, b: 0.22, a: 1}
+  waterOpacity: 1
+  waterDepthRange: 5
+  waterNormalTiling: 6
+  waterFlowSpeed: 0.03
+  waterWaveStrength: 0.35
+  waterFresnelPower: 0.25
+  waterReflectionStrength: 1
+  waterSpecularPower: 128
+  waterSpecularStrength: 1
+  waterShoreWidth: 0.05
+  waterMinLateral: 50
+  waterMaxLateral: 600
+  waterClearance: 10
+  waterChance: 0.7
+  waterCellLength: 350
+  waterRadiusMin: 400
+  waterRadiusMax: 1000
+  waterAspectMin: 0.5
+  waterAspectMax: 1
+  waterNoiseAmount: 0.35
+  waterNoiseFrequency: 2.4
+  waterWaveHeight: 0.1
+  waterWaveFrequency: 0.05
+  waterLevelOffset: 0.12
+  waterSurfaceDepth: 4
+  waterBasinDepth: 20
+  waterBasinFalloff: 0.4
+  waterSurfaceOverscan: 0.08
+  waterSegments: 36
+  waterRings: 4
+  waterSeed: 0

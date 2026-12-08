@@ -1,0 +1,985 @@
+﻿using System.Collections.Generic;
+using UnityEngine;
+
+namespace BrokenTracks
+{
+    /// <summary>
+    /// 涓€鏉″垎鏀€傚畠鏄富绾跨殑瀹屾暣鍓湰锛氳嚜宸辩殑鏍锋潯銆佹煡鎵捐〃銆佸尯鍧楀拰杞︾珯锛?    /// 灞€閮ㄥ姬闀垮潗鏍囦粠閬撳矓鐐瑰紑濮嬮噸鏂拌鏁般€備富绾挎槸 Id = 0銆?    /// </summary>
+    public class TrackBranch
+    {
+        public int Id;
+        public int ParentId;
+        public double JunctionArc;      // 鐖跺垎鏀笂閬撳矓鎵€鍦ㄧ殑寮ч暱
+        public int Side;                // -1 宸? +1 鍙?        public TrackStream Stream;
+
+        public bool Chosen;             // 鐜╁閫変簡杩欐潯鍒嗘敮
+        public bool Dead;               // 宸茶鍓櫎锛堟病琚€変腑锛?        public bool Passed;             // 鍒楄溅宸茬粡寮€杩囧幓浜嗭紝涓嶅啀闇€瑕?        public bool Released;           // 宸茬粡閲婃斁锛屼笉瑕佸湪鍒楄〃閲屽啀鐢?        public int Depth;               // 宓屽灞傛暟锛屼富绾夸负 0
+
+        /// <summary>杩欐潯鍒嗘敮涓婁笅涓€涓亾宀旂殑寮ч暱銆傜敱鍒嗘敮鑷繁鐨勭瀛愬喅瀹氥€?/summary>
+        public double NextJunctionArc;
+
+        public double Length => Stream != null ? Stream.HeadDistance : 0.0;
+    }
+
+    /// <summary>涓€涓亾宀旂偣銆傜埗鍒嗘敮涓婄殑涓€鏉″垎鏀嚭鍙ｃ€?/summary>
+    public class Junction
+    {
+        public int Id;
+        public int ParentBranchId;
+        public double S;                // 鐖跺垎鏀笂鐨勫姬闀?        public int ChildBranchId;
+        public int Side;
+    }
+
+    /// <summary>
+    /// 鍒嗘敮绠＄悊鍣ㄣ€傝礋璐ｆ寜闇€鍒涘缓鍒嗘敮銆侀┍鍔ㄥ畠浠殑娴佸紡鏇存柊銆佷互鍙婂壀闄ゆ病琚€変腑鐨勩€?    ///
+    /// 鍒嗘敮涓嶆槸銆屽彟涓€绉嶈建閬撱€嶏細瀹冨氨鏄悓涓€涓?TrackStream 绫荤殑鍙︿竴涓疄渚嬶紝
+    /// 鐢?SetOrigin 浠庨亾宀旂偣鍜岀埗鍒嗘敮鐨勫垏绾胯捣姝ャ€傛墍浠ヨ建閬撹瑙夈€佹爡鏍忋€佽溅绔欍€?    /// 鐜鍦ㄥ垎鏀唴閮ㄧ殑琛屼负鍜屼富绾垮畬鍏ㄤ竴鏍凤紝涓嶉渶瑕佸悇鍐欎竴濂椼€?    /// </summary>
+    public class BranchManager : MonoBehaviour
+    {
+        [Header("寮曠敤")]
+        [SerializeField] TrackStream mainStream;
+
+        [Header("閬撳矓")]
+        [Tooltip("鎬诲紑鍏炽€傚叧鎺夋椂琛屼负鍜屽姞鍒嗘敮涔嬪墠瀹屽叏涓€鑷?)]
+        [SerializeField] bool enableBranches = false;
+
+        [Tooltip("绂绘満杞﹀杩滀互鍐呭彲浠ュ紑濮嬫寜浣忛€夎矾")]
+        [SerializeField] float switchSelectDistance = 200f;
+
+        [Tooltip("鍚屼竴鍒嗘敮涓婁袱涓亾宀斾箣闂寸殑鏈€灏忛棿闅?)]
+        [SerializeField] float junctionMinSpacing = 300f;
+
+        [SerializeField] float junctionMaxSpacing = 900f;
+
+        [Header("鐢熷懡鍛ㄦ湡")]
+        [Tooltip("Dead/Passed 鐨勫垎鏀鍒楄溅瓒呰繃杩欎釜璺濈锛堜笘鐣岀┖闂达級灏遍噴鏀?)]
+        [SerializeField] float releaseDistance = 500f;
+
+        [Tooltip("瀹夊叏娓呮壂闃堝€笺€傝秴杩囪繖涓窛绂讳笖涓嶅湪娲诲姩璺嚎涓婄殑涓滆タ涓€寰嬮噴鏀撅紝" +
+                 "骞惰涓€鏉¤鍛娿€傛甯告儏鍐典笅瀹冧笉璇ヨ瑙﹀彂")]
+        [SerializeField] float hardReleaseDistance = 1000f;
+
+        [Tooltip("瀹夊叏娓呮壂鐨勯棿闅旓紙绉掞級銆? = 鍏虫帀")]
+        [SerializeField] float sweepInterval = 1f;
+
+        [Range(0f, 1f)]
+        [SerializeField] float junctionProbability = 0.5f;
+
+        [Tooltip("閬撳矓鍋忓嚭瑙掞紙搴︼級銆傚お灏忎細璁╁垎鏀墠鍑犲崄绫宠涓荤嚎鏉″甫鏁村潡鐩栦綇锛? +
+                 "鐪嬭捣鏉ュ儚鍑┖鍐掑嚭鏉ワ紱澶ぇ浼氳鎹㈣建鐬棿鐨勪綅缃宸彉澶?)]
+        [SerializeField] float turnoutAngle = 20f;
+
+        [Tooltip("閬撳矓娈甸暱搴︼紙绫筹級銆傝璁╁畠涔?sin(瑙掑害) 鏄庢樉瓒呰繃涓荤嚎鏉″甫鍗婂锛?0m锛夛紝" +
+                 "鍒嗘敮鎵嶈兘灏藉揩浠庝富绾挎潯甯﹂噷闇插嚭鏉ャ€傚悓鏃跺繀椤昏繙澶т簬鍗曟杞ㄩ亾闀垮害锛?5m锛?)]
+        [SerializeField] float turnoutLength = 100f;
+
+        [Tooltip("閬撳矓涔嬪悗鍐嶆寔缁悜澶栧亸鍑哄杩滐紙绫筹級銆? +
+                 "娌℃湁瀹冨垎鏀竴鍑洪亾宀斿氨鍥炲埌闅忔満娓歌蛋锛屽嚑娈典箣鍐呭彲鑳芥嫄鍥炰富绾?)]
+        [SerializeField] float outwardHoldDistance = 200f;
+
+        [Tooltip("鍒嗘敮鍜屼换浣曞叾瀹冩椿鍔ㄨ建閬撶殑妯悜鍑€璺?)]
+        [SerializeField] float minBranchClearance = 40f;
+
+        [Tooltip("鍒ゆ柇涓荤嚎寮亾鏂瑰悜鏃讹紝浠庨亾宀旂偣寰€鍓嶇湅澶氳繙銆傜敤杩欐潯鍓茬嚎鍙嶆槧鏁翠綋瓒嬪娍锛? +
+                 "姣斿崟鐐瑰垏绾跨ǔ锛屼笉浼氳鍖哄潡鎺ョ紳鐨勫眬閮ㄦ姌瑙掑甫鍋?)]
+        [SerializeField] float curveLookahead = 120f;
+
+        [Tooltip("鍓茬嚎鍋忚瓒呰繃杩欎釜鍊兼墠璁や负涓荤嚎鍦ㄥ集锛屼粠鑰岃鍒嗘敮閬垮紑寮亾鍐呬晶")]
+        [SerializeField] float curveDetectThreshold = 1.5f;
+
+        [Tooltip("鍚屾椂瀛樺湪鐨勫垎鏀笂闄?)]
+        [SerializeField] int maxActiveBranches = 4;
+
+        [Tooltip("宓屽灞傛暟涓婇檺銆備富绾挎槸 0锛屼富绾跨洿鎺ュ垎鍑虹殑鍒嗘敮鏄?1")]
+        [SerializeField] int maxJunctionDepth = 2;
+
+        [Tooltip("鍒嗘敮鏄惁涔熼摵鍙岃建銆傞粯璁ゅ叧闂紝鍙岃建浼氳鍒嗘敮绂诲紑鏃剁┛杩囧彟涓€鏉¤偂閬?)]
+        [SerializeField] bool branchDoubleTrack = false;
+
+        [Tooltip("閬撳矓鍜岃溅绔欎箣闂寸殑鏈€灏忓噣璺?)]
+        [SerializeField] float junctionStationMargin = 60f;
+
+        [Tooltip("閾哄埌鍊欓€夐亾宀斾綅缃箣鍓嶅灏戠背灏卞厛鐢熸垚锛屼繚璇侀€夋嫨鏃跺嚑浣曚綋宸茬粡鍦ㄤ簡")]
+        [SerializeField] float aheadReserve = 120f;
+
+        [Header("璋冭瘯")]
+        [Tooltip("鍦ㄦ満杞﹀墠鏂瑰己鍒剁敓鎴愪竴涓亾宀旓紝鐢ㄦ潵鍗曠嫭楠岃瘉闃舵 1")]
+        [SerializeField] bool debugForceJunction;
+
+        [SerializeField] float debugJunctionAhead = 150f;
+
+        [Header("鍏朵粬")]
+        [SerializeField] int seed = 12345;
+
+        readonly List<TrackBranch> branches = new List<TrackBranch>();
+        readonly List<Junction> junctions = new List<Junction>();
+
+        int nextBranchId = 1;
+        int nextJunctionId = 1;
+        bool debugSpawned;
+
+        /// <summary>
+        /// 鎶?Inspector 閲岀殑鏃ч厤缃己鍒跺埛鎴愬綋鍓嶄唬鐮佺殑榛樿鍊笺€?        /// [SerializeField] 鐨勫€煎簭鍒楀寲鍦ㄥ満鏅噷锛屾敼浠ｇ爜榛樿鍊间笉浼氱敓鏁堬紝
+        /// 缁勪欢鍙抽敭 Reset 鎵嶈兘鎭㈠銆?        /// </summary>
+        void Reset()
+        {
+            mainStream = FindFirstObjectByType<TrackStream>(FindObjectsInactive.Include);
+
+            enableBranches = false;
+            switchSelectDistance = 200f;
+            junctionMinSpacing = 300f;
+            junctionMaxSpacing = 900f;
+            junctionProbability = 0.5f;
+            turnoutAngle = 20f;
+            turnoutLength = 100f;
+            outwardHoldDistance = 200f;
+            minBranchClearance = 40f;
+            maxActiveBranches = 4;
+            maxJunctionDepth = 2;
+            branchDoubleTrack = false;
+            junctionStationMargin = 60f;
+            aheadReserve = 120f;
+            debugForceJunction = false;
+            debugJunctionAhead = 150f;
+            seed = 12345;
+        }
+
+        // 鍒楄溅褰撳墠鎵€鍦ㄧ殑鍒嗘敮鍜屽畠鍦ㄨ鍒嗘敮涓婄殑寮ч暱銆?        // 鍙湁杩欐潯鍒嗘敮闇€瑕佽窡闅忓垪杞︽帹杩涳紝鍏跺畠鍒嗘敮閾烘弧棰勮璺濈灏卞
+        int activeBranchId;
+        double activeBranchArc;
+        // 鍒嗘敮鍦ㄩ潪娲昏穬鐘舵€佷笅鐢ㄦ潵鎺ㄨ繘 UpdateStream 鐨?focus銆?        // 蹇呴』绛変簬 TrackStream 鐨?behindDistance锛?00锛夛紝
+        // 杩欐牱 ReclaimBehind(focus - 500) = ReclaimBehind(0)锛屼笉浼氬洖鏀堕亾宀旂偣
+        const double behindDistanceReserve = 500.0;
+
+        float sweepTimer;
+
+        int diagFocus;
+        int diagJunction;
+
+        // 涓荤嚎涓婁笅涓€涓▼搴忓寲閬撳矓鐨勫姬闀裤€備富绾夸笉鏄?TrackBranch锛?        // 鍗曠嫭缁存姢涓€浠斤紝鍚﹀垯涓荤嚎涓婃案杩滀笉浼氬嚭鐜伴亾宀?        double mainNextJunctionArc = -1.0;
+
+        public IReadOnlyList<TrackBranch> Branches => branches;
+        public IReadOnlyList<Junction> Junctions => junctions;
+        public bool Enabled => enableBranches;
+
+        public TrackStream MainStream => mainStream;
+
+        void Start()
+        {
+            if (mainStream == null)
+                mainStream = FindFirstObjectByType<TrackStream>(FindObjectsInactive.Include);
+
+            if (mainStream == null)
+            {
+                Debug.LogWarning("[BranchManager] 鎵句笉鍒颁富绾?TrackStream锛屽垎鏀郴缁熶笉宸ヤ綔");
+                enabled = false;
+                return;
+            }
+
+            if (!enableBranches)
+            {
+                Debug.Log("[BranchManager] enableBranches 鍏抽棴锛岃涓轰笌鍔犲垎鏀箣鍓嶄竴鑷?);
+                return;
+            }
+
+            Debug.Log($"[BranchManager] 宸插惎鐢細鍋忓嚭瑙?{turnoutAngle:F1}掳 " +
+                      $"閬撳矓闀?{turnoutLength:F0}m 鍑€璺?{minBranchClearance:F0}m " +
+                      $"鍒嗘敮涓婇檺={maxActiveBranches} 宓屽涓婇檺={maxJunctionDepth} " +
+                      $"閬撳矓闂撮殧={junctionMinSpacing:F0}~{junctionMaxSpacing:F0}m " +
+                      $"姒傜巼={junctionProbability:F2} 鎻愬墠閲?{aheadReserve:F0}m");
+
+            // 涓荤嚎鐨勭涓€涓亾宀斾綅缃€傝皟璇曟ā寮忎笉鍚敤绋嬪簭鍖栭亾宀旓紝
+            // 鍚﹀垯涓や釜鏉ユ簮浼氬彔鍦ㄤ竴璧凤紝闂撮殧鐪嬭捣鏉ヤ笉鍙楁帶
+            if (!debugForceJunction)
+            {
+                mainNextJunctionArc = NextJunctionGap(0, 0);
+
+                Debug.Log($"[BranchManager] 涓荤嚎绗竴涓亾宀斿湪 {mainNextJunctionArc:F0}m 澶? +
+                          $"锛堥棿闅旇瀹?{junctionMinSpacing:F0}~{junctionMaxSpacing:F0}m锛?);
+            }
+        }
+
+        void Update()
+        {
+            if (!enableBranches) return;
+
+            if (debugForceJunction)
+            {
+                // 璋冭瘯閬撳矓鍜岀▼搴忓寲閬撳矓涓嶈鍚屾椂瀛樺湪锛?                // 鍚﹀垯鍥哄畾 150m 閭ｆ潯浼氱洊鎺夌▼搴忓寲闂撮殧锛岀湅璧锋潵灏辨槸"闂撮殧涓嶅"
+                if (!debugSpawned && mainStream != null)
+                {
+                    double arc = mainStream.HeadDistance - debugJunctionAhead;
+
+                    if (arc > 50.0)
+                    {
+                        var b = SpawnBranch(0, arc, 1);
+
+                        if (b != null)
+                        {
+                            debugSpawned = true;
+                            Debug.Log($"[BranchManager] 璋冭瘯閬撳矓宸茬敓鎴愶細鍒嗘敮 {b.Id} " +
+                                      $"鍦ㄤ富绾夸笂寮ч暱 {arc:F0}m 澶?);
+                        }
+                    }
+                }
+            }
+
+            // 鍒嗘敮涔熻鏃犻檺鐢熸垚銆傚垪杞︽墍鍦ㄧ殑閭ｆ潯璺熼殢鍒楄溅鎺ㄨ繘锛?            // 鍏朵綑鍙摵婊￠璇昏窛绂伙紝绛夊紑涓婂幓鍐嶈窡涓?            for (int i = 0; i < branches.Count; i++)
+            {
+                var b = branches[i];
+                if (b?.Stream == null || b.Released) continue;
+
+                // Dead/Passed 鐨勫垎鏀篃鐓ф牱鎺ㄨ繘鐒︾偣鈥斺€?                // 涓嶆帹杩涚殑璇?ReclaimBehind 姘歌繙涓嶈窇锛屽畠姘歌繙鍗″湪 900 绫充笉鏀剁缉銆?                // 鐢ㄥ垪杞﹁嚜宸辩殑寮ч暱褰撶劍鐐癸紝璁╁洖鏀惰竟鐣岃窡鐫€璧?                double focus;
+
+                if (b.Id == activeBranchId)
+                    focus = activeBranchArc;
+                else if (b.Dead || b.Passed)
+                    focus = activeBranchArc;
+                else
+                    focus = behindDistanceReserve;
+
+                b.Stream.UpdateStream(focus);
+            }
+
+            UpdateLifecycle();
+
+            TrySpawnJunctions();
+        }
+
+        /// <summary>
+        /// 閲婃斁宸茬粡娌＄敤鐨勫垎鏀€?        ///
+        /// 鍒ゆ嵁鐢?*涓栫晫**璺濈鑰屼笉鏄矾绾块噷绋嬶細娌¤閫変腑鐨勫垎鏀笉鍦ㄥ垪杞︾殑璺嚎涓婏紝
+        /// 鎷块噷绋嬪幓姣旇緝姘歌繙涓嶆垚绔嬨€傚彧鏈?Dead / Passed 鎵嶅彲鑳借閲婃斁锛?        /// 杩樻病鍐冲畾鐨勫垎鏀繀椤荤暀鐫€锛屽惁鍒欑帺瀹剁湅涓嶈宀斿彛灏辨病娉曢€夈€?        /// </summary>
+        void UpdateLifecycle()
+        {
+            if (mainStream == null) return;
+
+            Vector3 trainPos = ResolveTrainPosition();
+
+            sweepTimer += Time.deltaTime;
+
+            bool doSweep = sweepInterval > 0f && sweepTimer >= sweepInterval;
+
+            if (doSweep) sweepTimer = 0f;
+
+            for (int i = branches.Count - 1; i >= 0; i--)
+            {
+                var b = branches[i];
+                if (b == null || b.Released) continue;
+
+                bool expendable = b.Dead || b.Passed;
+                if (!expendable) continue;
+
+                Vector3 pos = b.Stream != null ? b.Stream.transform.position : transform.position;
+                float dist = Vector3.Distance(pos, trainPos);
+
+                bool due = dist > releaseDistance;
+                bool force = doSweep && dist > hardReleaseDistance;
+
+                if (!due && !force) continue;
+
+                if (force)
+                {
+                    Debug.LogWarning($"[BranchManager] 瀹夊叏娓呮壂閲婃斁鍒嗘敮 {b.Id}锛? +
+                                     $"璺濈 {dist:F0}m 瓒呰繃纭槇鍊?{hardReleaseDistance:F0}m锛? +
+                                     $"鐘舵€?Dead={b.Dead} Passed={b.Passed}銆傝繖璇存槑姝ｅ父閲婃斁瑙勫垯娌¤Е鍙?);
+                }
+
+                ReleaseBranch(b, i);
+            }
+        }
+
+        /// <summary>
+        /// 閲婃斁涓€鏉″垎鏀殑鍏ㄩ儴涓滆タ锛氬尯鍧椼€佽溅绔欍€佹暎甯冪墿銆佹爡鏍忋€佹按銆佷互鍙婂畠鐨勯亾宀旀潯鐩€?        /// 浠庡悗寰€鍓嶅垹锛屾瘡涓楠ゅ崟鐙厹浣忓紓甯革紝涓€涓け璐ヤ笉褰卞搷鍏朵綑銆?        /// </summary>
+        void ReleaseBranch(TrackBranch b, int index)
+        {
+            if (b == null) return;
+
+            b.Released = true;
+
+            try
+            {
+                // 鍏堟憳鎺夊畠鍚嶄笅鐨勯亾宀旓紝閬垮厤鏈変笢瑗块€氳繃 junctions 鎷垮埌瀹?                for (int j = junctions.Count - 1; j >= 0; j--)
+                {
+                    var jc = junctions[j];
+                    if (jc == null) continue;
+
+                    if (jc.ChildBranchId == b.Id || jc.ParentBranchId == b.Id)
+                        junctions.RemoveAt(j);
+                }
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogError($"[BranchManager] 閲婃斁鍒嗘敮 {b.Id} 鏃剁Щ闄ら亾宀斿け璐ワ細{e}");
+            }
+
+            try
+            {
+                if (b.Stream != null)
+                {
+                    // 鏁存５瀛愭爲璺熺潃璧帮細chunk銆丼catter銆丆olliders銆佽溅绔欍€佹爡鏍?                    Destroy(b.Stream.gameObject);
+                }
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogError($"[BranchManager] 閲婃斁鍒嗘敮 {b.Id} 鏃堕攢姣佹祦澶辫触锛歿e}");
+            }
+
+            try
+            {
+                branches.RemoveAt(index);
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogError($"[BranchManager] 閲婃斁鍒嗘敮 {b.Id} 鏃剁Щ鍑哄垪琛ㄥけ璐ワ細{e}");
+            }
+
+            if (b.Id == activeBranchId)
+            {
+                activeBranchId = -1;
+                activeBranchArc = 0.0;
+            }
+
+            Debug.Log($"[BranchManager] 宸查噴鏀惧垎鏀?{b.Id}锛堝墿浣?{branches.Count} 鏉★級");
+        }
+
+        /// <summary>
+        /// 鍒楄溅澶ц嚧鍦ㄥ摢銆備富绾垮湪璺戞椂灏辨槸涓荤嚎鐒︾偣澶勭殑閭ｄ釜鐐癸紱
+        /// 鍒楄溅鍦ㄥ垎鏀笂鏃讹紝涓荤嚎閭ｆ潯娴佸凡缁忎笉鍦ㄥ垪杞︽梺杈逛簡锛?        /// 浣嗛噴鏀惧垽鎹彧鏄€屽杩溿€嶏紝鐢ㄥ垎鏀殑璧峰鐐瑰仛涓€涓繚瀹堣繎浼间篃澶熺敤銆?        /// </summary>
+        Vector3 ResolveTrainPosition()
+        {
+            if (mainStream == null) return transform.position;
+
+            if (activeBranchId == 0 &&
+                mainStream.TrySample((float)activeBranchArc, out var p, out _))
+            {
+                return p;
+            }
+
+            // 鍒楄溅鍦ㄥ垎鏀笂锛氫互閭ｆ潯鍒嗘敮鐨勫綋鍓嶄綅缃负鍑?            for (int i = 0; i < branches.Count; i++)
+            {
+                var b = branches[i];
+                if (b == null || b.Released) continue;
+                if (b.Id != activeBranchId) continue;
+                if (b.Stream == null) break;
+
+                if (b.Stream.TrySample((float)activeBranchArc, out var bp, out _)) return bp;
+            }
+
+            return mainStream.transform.position;
+        }
+
+        /// <summary>鍙粺璁¤繕鑳借閫変腑鐨勫垎鏀€傛浘缁忓垱寤鸿繃鐨勪笉绠椼€?/summary>
+        public int ActiveBranchCount
+        {
+            get
+            {
+                int n = 0;
+
+                for (int i = 0; i < branches.Count; i++)
+                {
+                    var b = branches[i];
+                    if (b == null || b.Released || b.Dead || b.Passed) continue;
+                    n++;
+                }
+
+                return n;
+            }
+        }
+
+        /// <summary>
+        /// 鍒嗘敮涓婁篃瑕佽兘缁х画鍒嗗弶銆?        ///
+        /// 鐢?(鎬荤瀛? 鍒嗘敮 id, 閬撳矓搴忓彿) 娲剧敓纭畾鎬ч殢鏈猴紝
+        /// 涓嶄緷璧栫敓鎴愰『搴忥紝閲嶈浇鍚庡悓涓€浣嶇疆杩樻槸鍚屼竴涓粨鏋溿€?        /// 浣嶇疆鐢?NextJunctionArc 璁板綍锛岄摵鍒伴偅閲屾墠鐢熸垚銆?        /// </summary>
+        void TrySpawnJunctions()
+        {
+            // 涓荤嚎涔熻鑳藉垎鍙夈€傚畠涓嶆槸 TrackBranch锛屼笉杩?branches 鍒楄〃锛?            // 涔嬪墠鍙亶鍘?branches 瀵艰嚧涓荤嚎涓婂敮涓€鐨勯亾宀旀潵婧愭槸璋冭瘯寮€鍏?            TrySpawnOnMain();
+
+            for (int i = 0; i < branches.Count; i++)
+            {
+                var b = branches[i];
+                if (b?.Stream == null || b.Dead) continue;
+
+                if (b.Depth >= maxJunctionDepth)
+                {
+                    if (diagJunction < 10)
+                    {
+                        diagJunction++;
+                        Debug.Log($"[BranchDiag] 鍒嗘敮 {b.Id} 娣卞害 {b.Depth} 宸茶揪涓婇檺 {maxJunctionDepth}锛? +
+                                  "涓嶅啀鍒嗗弶");
+                    }
+                    continue;
+                }
+
+                if (ActiveBranchCount >= maxActiveBranches)
+                {
+                    if (diagJunction < 10)
+                    {
+                        diagJunction++;
+                        Debug.Log($"[BranchDiag] 鍒嗘敮鏁?{branches.Count} 宸茶揪涓婇檺 {maxActiveBranches}");
+                    }
+                    continue;
+                }
+                if (b.NextJunctionArc <= 0.0)
+                {
+                    if (diagJunction < 8)
+                    {
+                        diagJunction++;
+                        Debug.LogWarning($"[BranchManager] 鍒嗘敮 {b.Id} 鐨?NextJunctionArc={b.NextJunctionArc}锛? +
+                                         "涓嶄細鐢熸垚浠讳綍閬撳矓");
+                    }
+                    continue;
+                }
+
+                // 閬撳矓浣嶇疆蹇呴』鍦ㄥ凡缁忛摵鍑烘潵鐨勮寖鍥村唴锛屽惁鍒?TrySample 鍙栦笉鍒扮偣
+                if (b.Stream.HeadDistance < b.NextJunctionArc)
+                {
+                    if (diagJunction < 8)
+                    {
+                        diagJunction++;
+
+                        Debug.Log($"[BranchDiag] 鍒嗘敮 {b.Id} 绛夊緟锛氬凡閾?{b.Stream.HeadDistance:F0}m " +
+                                  $"< 鐩爣閬撳矓 {b.NextJunctionArc:F0}m");
+                    }
+
+                    continue;
+                }
+
+                double junctionS = b.NextJunctionArc;
+
+                uint h = JunctionHash(seed, b.Id, (int)System.Math.Round(junctionS));
+                float roll = (h & 0xFFFFFF) / (float)0xFFFFFF;
+
+                if (roll < junctionProbability)
+                {
+                    int side = ((h >> 24) & 1) == 0 ? -1 : 1;
+
+                    SpawnBranch(b.Id, junctionS, side);
+                }
+
+                b.NextJunctionArc = junctionS + NextJunctionGap(b.Id, (int)System.Math.Round(junctionS));
+            }
+        }
+
+        /// <summary>涓荤嚎涓婄殑绋嬪簭鍖栭亾宀斻€傚拰鍒嗘敮鐢ㄥ悓涓€濂楅挜鍖欐淳鐢熴€?/summary>
+        void TrySpawnOnMain()
+        {
+            if (mainStream == null) return;
+            if (ActiveBranchCount >= maxActiveBranches) return;
+            if (mainNextJunctionArc <= 0.0) return;
+
+            // 閬撳矓浣嶇疆蹇呴』鍦ㄥ凡缁忛摵鍑烘潵鐨勮寖鍥村唴銆?            // 杩欓噷涓嶈兘鐢ㄣ€屾彁鍓嶉噺銆嶆斁瀹斤細TrySample 瑕佺殑鏄湡瀹炲瓨鍦ㄧ殑鐐癸紝
+            // 閾哄埌 509m 鏃跺幓閲?600m 涓€瀹氬け璐?            if (mainStream.HeadDistance < mainNextJunctionArc)
+            {
+                if (diagJunction < 12)
+                {
+                    diagJunction++;
+
+                    Debug.Log($"[BranchDiag] 涓荤嚎绛夊緟锛氬凡閾?{mainStream.HeadDistance:F0}m " +
+                              $"< 鐩爣閬撳矓 {mainNextJunctionArc:F0}m");
+                }
+
+                return;
+            }
+
+            double junctionS = mainNextJunctionArc;
+
+            uint h = JunctionHash(seed, 0, (int)System.Math.Round(junctionS));
+            float roll = (h & 0xFFFFFF) / (float)0xFFFFFF;
+
+            if (roll < junctionProbability)
+            {
+                int side = ((h >> 24) & 1) == 0 ? -1 : 1;
+
+                SpawnBranch(0, junctionS, side);
+            }
+            else if (diagJunction < 12)
+            {
+                diagJunction++;
+                Debug.Log($"[BranchDiag] 涓荤嚎寮ч暱 {junctionS:F0}m 澶勬幏楠板瓙鏈腑锛坽roll:F2}锛?);
+            }
+
+            mainNextJunctionArc = junctionS + NextJunctionGap(0, (int)System.Math.Round(junctionS));
+        }
+
+        /// <summary>涓や釜閬撳矓涔嬮棿鐨勯棿闅旓紝鐢卞垎鏀嚜宸辩殑绉嶅瓙鍐冲畾锛岀‘瀹氭€с€?/summary>
+        double NextJunctionGap(int branchId, int index)
+        {
+            uint h = JunctionHash(seed, branchId, index);
+
+            float t = (h & 0xFFFF) / (float)0xFFFF;
+
+            double gap = Mathf.Lerp(junctionMinSpacing,
+                                    Mathf.Max(junctionMinSpacing, junctionMaxSpacing), t);
+
+            return gap;
+        }
+
+        static uint JunctionHash(int globalSeed, int branchId, int index)
+        {
+            unchecked
+            {
+                uint h = (uint)globalSeed * 0x9E3779B1u;
+                h ^= (uint)branchId * 0x85EBCA6Bu;
+                h ^= (uint)index * 0xC2B2AE35u;
+                h ^= h >> 15;
+                h *= 0x2C1B3C6Du;
+                h ^= h >> 12;
+                return h;
+            }
+        }
+
+        /// <summary>
+        /// 鍛婅瘔鍒嗘敮绯荤粺鍒楄溅鍦ㄥ摢鏉″垎鏀€佽蛋鍒颁簡澶氳繙銆?        /// 鍙湁杩欎竴鏉′細缁х画鍚戝墠閾猴紝鍏跺畠鍒嗘敮鎸夐渶绛夊緟銆?        /// </summary>
+        public void SetActiveFocus(int branchId, double arc)
+        {
+            activeBranchId = branchId;
+            activeBranchArc = arc;
+        }
+
+        /// <summary>鍦ㄦ寚瀹氬垎鏀殑鏌愪釜寮ч暱澶勫垱寤轰竴涓垎鏀€?/summary>
+        public TrackBranch SpawnBranch(int parentId, double arc, int side)
+        {
+            if (!enableBranches) return null;
+
+            if (ActiveBranchCount >= maxActiveBranches)
+            {
+                Debug.Log($"[BranchManager] 鍒嗘敮宸茶揪涓婇檺 {maxActiveBranches}锛岃烦杩囬亾宀?);
+                return null;
+            }
+
+            var parent = GetStream(parentId);
+            if (parent == null)
+            {
+                Debug.LogWarning($"[BranchManager] 鎵句笉鍒扮埗鍒嗘敮 {parentId}锛岄亾宀斿彇娑?);
+                return null;
+            }
+
+            if (DepthOf(parentId) >= maxJunctionDepth)
+            {
+                Debug.Log($"[BranchManager] 鐖跺垎鏀?{parentId} 娣卞害 {DepthOf(parentId)} " +
+                          $"宸茶揪涓婇檺 {maxJunctionDepth}锛岄亾宀斿彇娑?);
+                return null;
+            }
+
+            if (!parent.TrySample(arc, out var pos, out var fwd))
+            {
+                Debug.LogWarning($"[BranchManager] 鐖跺垎鏀?{parentId} 鍦ㄥ姬闀?{arc:F0}m 澶勯噰涓嶅埌鐐? +
+                                 $"锛堝凡閾哄埌 {parent.HeadDistance:F0}m锛夛紝閬撳矓鍙栨秷");
+                return null;
+            }
+
+            // 姘村钩鏈濆悜銆傚壊绾垮垽瀹氬拰鍒嗘敮鍘熺偣閮借鐢ㄥ畠锛屾墍浠ュ厛绠楀嚭鏉?            Vector3 flatFwd = fwd;
+            flatFwd.y = 0f;
+
+            if (flatFwd.sqrMagnitude < 1e-4f) flatFwd = Vector3.forward;
+            flatFwd.Normalize();
+
+            // 鍒嗘敮瑕佸線涓荤嚎寮亾鐨勩€屽渚с€嶅亸銆?            // 涓荤嚎姝ｅ湪鍙冲集鏃跺鏋滃垎鏀篃鍙冲亸锛屼細椤虹潃寮у害閽昏繘寮亾鍐呬晶锛?            // 涓ゆ潯杞ㄩ亾鎸ゅ湪涓€璧凤紱寰€宸﹀亸鎵嶄細鐪熸鍒嗗紑銆?            //
+            // 鍒ゆ嵁鐢ㄥ壊绾胯€屼笉鏄垏绾匡細浠庨亾宀旂偣杩炲埌鍓嶆柟 curveLookahead 澶勭殑鐐癸紝
+            // 杩欐潯寮﹀弽鏄犵殑鏄€屾暣娈佃矾鐨勮蛋鍚戙€嶏紝涓嶄細琚崟涓尯鍧楃殑灞€閮ㄦ姌瑙掑甫鍋忋€?            // 鍒囩嚎鍙弽鏄犻亾宀旂偣閭ｄ竴鍒荤殑鐬椂鏂瑰悜锛岄亾宀旀伆濂借惤鍦ㄥ尯鍧楁帴缂濅笂鏃朵細璇垽銆?            if (parent.TrySample(arc + curveLookahead, out var chordEnd, out _))
+            {
+                Vector3 chord = chordEnd - pos;
+                chord.y = 0f;
+
+                if (chord.sqrMagnitude > 0.01f)
+                {
+                    chord.Normalize();
+
+                    float bend = Vector3.SignedAngle(flatFwd, chord, Vector3.up);
+
+                    if (Mathf.Abs(bend) > curveDetectThreshold)
+                    {
+                        // SignedAngle 姝ｅ€兼槸閫嗘椂閽堬紙淇锛? 宸﹀集銆?                        // 涓荤嚎宸﹀集鏃跺垎鏀繀椤昏蛋鍙筹紝鍗?outward = +1
+                        int outward = bend > 0f ? 1 : -1;
+
+                        if (outward != side)
+                        {
+                            Debug.Log($"[BranchManager] 涓荤嚎鍦ㄦ澶剓(bend > 0f ? "宸? : "鍙?)}寮?" +
+                                      $"{bend:F1}掳锛堝壊绾?{curveLookahead:F0}m锛夛紝" +
+                                      $"鍒嗘敮鏀硅蛋{(outward > 0 ? "鍙? : "宸?)}渚э紝閬垮厤閽昏繘寮亾鍐呬晶");
+
+                            side = outward;
+                        }
+                    }
+                }
+            }
+
+            // 鍒嗘敮浠庝富绾垮渚ц捣姝ャ€傜洿鎺ユ妸璧风偣鎸埌渚у悜鍋忕Щ澶勶紝
+            // 鍒嗘敮灏辨槸銆屼粠涓昏矾鍚戝鍒嗗弶銆嶏紝鑰屼笉鏄粠涓績绾块噷绌垮嚭鏉?            int id = nextBranchId++;
+
+            var go = new GameObject($"Branch_{id}");
+            go.transform.SetParent(transform, false);
+
+            var stream = go.AddComponent<TrackStream>();
+
+            // 姣忔潯鍒嗘敮鐨勯殢鏈虹瀛愭潵鑷?(鎬荤瀛? 鐖跺垎鏀? 閬撳矓搴忓彿, 渚?锛?            // 鍜岀敓鎴愰『搴忔棤鍏筹紝閲嶈浇鍚庣粨鏋滀竴鑷?            stream.CopyConfigFrom(mainStream, BranchSeed(seed, parentId, id, side), branchDoubleTrack);
+            // 鍒嗘敮鐨勯珮搴︾敱閬撳矓鐐瑰喅瀹氾紝涓嶈兘鍍忎富绾块偅鏍烽噸绠椼€?            // 鍚﹀垯瀹冧細鍘诲彇鍦烘櫙杞︾珯鐨勫嚭鍙ｉ珮搴︼紝鍜岀埗杞ㄩ亾閿欏紑涓€鏁存埅
+            stream.PreserveOriginHeight();
+
+            // Unity 缁?Y 杞寸殑姝ｈ搴︽槸椤烘椂閽堬紙淇锛? 鍚戝彸銆?            // Quaternion.Euler(0,+90,0) * forward == Vector3.right锛?            // Cross(up, forward) == +X == 鍙筹紝涓よ竟涓€鑷淬€?            // 鎵€浠?side 涓烘锛堝彸锛夎浼犳鍊硷紝涓鸿礋锛堝乏锛変紶璐熷€?            stream.ConfigureTurnout(
+                side > 0 ? turnoutAngle : -turnoutAngle,
+                turnoutLength,
+                outwardHoldDistance);
+
+            // 鍒嗗弶鐐瑰氨鍦ㄤ富绾夸笂锛氫綅缃敤閬撳矓鐐圭殑涓栫晫鍧愭爣锛屽垏绾跨敤涓荤嚎鐨勫垏绾裤€?            // 涓嶅仛浠讳綍渚у悜鍋忕Щ鈥斺€斾换浣曞亸绉婚兘浼氳鍒嗘敮璧风偣椋樼涓荤嚎銆?            // 涔嬪悗闈?ConfigureTurnout 浠庤繖涓€鐐瑰紑濮嬪悜澶栧紶寮€
+            stream.SetOrigin(pos, flatFwd);
+            stream.Init();
+
+            var branch = new TrackBranch
+            {
+                Id = id,
+                ParentId = parentId,
+                JunctionArc = arc,
+                Side = side,
+                Stream = stream,
+                Depth = DepthOf(parentId) + 1,
+                // 鍒嗘敮鑷繁鐨勫姬闀垮潗鏍囦粠 0 寮€濮嬶紝涓嶈兘鍔犱笂鐖跺垎鏀笂鐨?arc
+                NextJunctionArc = NextJunctionGap(id, 0),
+            };
+
+            branches.Add(branch);
+
+            // 鐖惰建閬撳湪閬撳矓涓や晶涔熻鏂姢鏍忥紝鍚﹀垯涓よ竟鎶ゆ爮鍦ㄥ矓鍙ｄ氦閿欍€?            // 涓荤嚎鐨?chunk 鏃╁氨閾哄畬浜嗭紝鎵€浠ュ繀椤荤珛鍒婚噸寤洪偅涓€娈电殑瑙嗚锛?            // 鍚﹀垯绂佸尯瀵瑰凡鏈夌殑鎶ゆ爮涓嶈捣浣滅敤
+            double fenceFrom = arc - turnoutLength;
+            double fenceTo = arc + turnoutLength * 1.6;
+
+            parent.SuppressFenceRange(fenceFrom, fenceTo);
+            parent.RebuildVisualInRange(fenceFrom, fenceTo);
+
+            // 閬撳矓涓や晶杩樿鐣欏嚭杞︾珯鍑€璺濓紝鍚﹀垯绔欏彴浼氬拰鍒嗗弶鐨勮建閬撴挒鍦ㄤ竴璧?            parent.SuppressStationRange(arc - junctionStationMargin,
+                                        arc + junctionStationMargin);
+
+            junctions.Add(new Junction
+            {
+                Id = nextJunctionId++,
+                ParentBranchId = parentId,
+                S = arc,
+                ChildBranchId = id,
+                Side = side,
+            });
+
+            Debug.Log($"[BranchManager] 鍒嗘敮 {id} 宸插垱寤猴細鐖跺垎鏀?{parentId} " +
+                      $"寮ч暱={arc:F0}m 渚?{(side > 0 ? "鍙? : "宸?)} 娣卞害={branch.Depth}");
+
+            // 鈹€鈹€ B锛氶亾宀斿埌搴曞湪鍝?鈹€鈹€
+            Debug.Log($"[MeasB] 閬撳矓 {id}锛歴J={arc:F3}m " +
+                      $"鍒涘缓鏃剁埗宸查摵={parent.HeadDistance:F3}m " +
+                      $"overshoot={parent.HeadDistance - arc:F3}m");
+
+            // 鈹€鈹€ A锛氭覆鏌撻搧杞?vs 鏍锋潯锛屽悓涓€鏉¤建閬?鈹€鈹€
+            MeasureRenderedRail(parent, arc, "鐖?, out var parentRender, out var parentSpline);
+
+            MeasureRenderedRail(stream, 0.0, "鍒嗘敮", out var branchRender, out var branchSpline);
+
+            Vector3 gapRender = branchRender - parentRender;
+
+            Vector3 flatFwd2 = flatFwd;
+            Vector3 rightAxis = Vector3.Cross(Vector3.up, flatFwd2).normalized;
+            Vector3 upAxis = Vector3.up;
+            Vector3 fwdAxis = flatFwd2.normalized;
+
+            Debug.Log($"[MeasA] 閬撳矓 {id} 娓叉煋閾佽建闂撮殭锛歕n" +
+                      $"  鐖舵覆鏌?{Fmt(parentRender)}  鍒嗘敮娓叉煋={Fmt(branchRender)}\n" +
+                      $"  鎬昏窛绂?{gapRender.magnitude:F3}m " +
+                      $"妯悜={Vector3.Dot(gapRender, rightAxis):F3}m " +
+                      $"绾靛悜={Vector3.Dot(gapRender, fwdAxis):F3}m " +
+                      $"鍨傜洿={Vector3.Dot(gapRender, upAxis):F3}m\n" +
+                      $"  鐖舵牱鏉?{Fmt(parentSpline)}  鍒嗘敮鏍锋潯={Fmt(branchSpline)} " +
+                      $"鏍锋潯璺濈={(branchSpline - parentSpline).magnitude:F3}m\n" +
+                      $"  鐖讹細娓叉煋姣旀牱鏉″亸 {Fmt(parentRender - parentSpline)} ({(parentRender - parentSpline).magnitude:F3}m)\n" +
+                      $"  鍒嗘敮锛氭覆鏌撴瘮鏍锋潯鍋?{Fmt(branchRender - branchSpline)} ({(branchRender - branchSpline).magnitude:F3}m)");
+
+            // 鈹€鈹€ D锛氶亾宀斿嚑浣?鈹€鈹€
+            double segCount = turnoutLength / Mathf.Max(6f, turnoutLength * 0.25f);
+            float radius = turnoutLength / Mathf.Max(0.01f, turnoutAngle * Mathf.Deg2Rad);
+
+            Debug.Log($"[MeasD] 閬撳矓 {id} 鍑犱綍锛氬亸鍑鸿={turnoutAngle:F1}掳 " +
+                      $"閬撳矓闀?{turnoutLength:F1}m 鍒嗘鏁扳増{segCount:F1} " +
+                      $"鍗婂緞鈮坽radius:F0}m锛堟渶灏忓厑璁?73m锛塡n" +
+                      $"  妯悜鍋忕Щ锛?0m 澶?{10f * Mathf.Sin(turnoutAngle * Mathf.Deg2Rad):F2}m " +
+                      $"30m 澶?{30f * Mathf.Sin(turnoutAngle * Mathf.Deg2Rad):F2}m " +
+                      $"70m 澶?{70f * Mathf.Sin(turnoutAngle * Mathf.Deg2Rad):F2}m");
+
+            // 鍒嗘敮鍓嶅嚑娈电殑鐪熷疄鎯呭喌锛氭瘡娈垫湁娌℃湁娓叉煋鍣ㄣ€佷腑蹇冨湪鍝€?            // 濡傛灉绗?0 娈垫覆鏌撳櫒鏄?0锛岃鏄庡垎鏀捣鐐归偅涓€娈垫病鏈夎瑙夛紝
+            // 鍥句腑鐨?鍒嗘敮浠庤繙澶勫啋鍑烘潵"灏辨槸杩欎箞鏉ョ殑
+            int probeCount = Mathf.Min(4, stream.Chunks.Count);
+
+            for (int i = 0; i < probeCount; i++)
+            {
+                var pc = stream.Chunks[i];
+                if (pc == null) continue;
+
+                pc.SampleWorld(pc.Length * 0.5f, out var mid, out _);
+
+                int mr = pc.GetComponentsInChildren<MeshRenderer>(true).Length;
+
+                Debug.Log($"[MeasChunk] 鍒嗘敮 {id} 绗瑊i}娈?" +
+                          $"寮ч暱={pc.StartDistance:F1}~{pc.StartDistance + pc.Length:F1}m " +
+                          $"涓偣={Fmt(mid)} 娓叉煋鍣?{mr} " +
+                          $"SkipTrackVisual={pc.SkipTrackVisual} " +
+                          $"鏍锋潯璧风偣璺濈閬撳矓鐐?" +
+                          $"{Vector3.Distance(GetChunkStart(pc), pos):F2}m");
+            }
+
+            // 棣栨璧风偣鍜岄亾宀旂偣鐨勮窛绂诲繀椤绘帴杩?0銆?            // 宸簡璺濈灏辫鏄庡垎鍙夊拰涓荤嚎涔嬮棿鏈夌紳
+            if (stream.Chunks.Count > 0)
+            {
+                var c0 = stream.Chunks[0];
+                c0.SampleWorld(0f, out var p0, out _);
+                c0.SampleWorld(c0.Length, out var p1, out _);
+
+                float seam = Vector3.Distance(p0, pos);
+
+                Debug.Log($"[BranchDiag] 鍒嗘敮 {id} 鎺ョ紳锛氶娈佃捣鐐?{Fmt(p0)} " +
+                          $"閬撳矓鐐?{Fmt(pos)} 璺濈={seam:F2}m " +
+                          $"{(seam < 0.5f ? "宸茶繛涓? : "鏈夌紳锛?)}");
+
+                // 瑙嗚瀛愮墿浣撴暟锛? 灏辨槸杞ㄩ亾鏍规湰娌＄敓鎴?                int visualKids = 0;
+                var kids = c0.GetComponentsInChildren<MeshRenderer>(true);
+
+                for (int i = 0; i < kids.Length; i++)
+                    if (kids[i] != null) visualKids++;
+
+                Debug.Log($"[BranchDiag] 鍒嗘敮 {id} 棣栨锛氶暱搴?{c0.Length:F2}m " +
+                          $"鏍锋潯璧风偣={Fmt(p0)} 鏍锋潯缁堢偣={Fmt(p1)} " +
+                          $"娓叉煋鍣ㄦ暟閲?{visualKids} 瀛愮墿浣?{c0.transform.childCount}");
+            }
+
+            // 鏁板€艰瘖鏂細鎶婇亾宀旂偣銆佷富绾垮垏绾裤€佸垎鏀疄闄呮湞鍚戝苟鍒楁墦鍗般€?            // 澶硅搴旇鎺ヨ繎 0锛圕1 琛旀帴锛夛紱濡傛灉宸簡 90掳 鎴?180掳锛?            // 璇存槑鏂瑰悜鍦ㄤ紶閫掕繃绋嬩腑琚敼鎺変簡
+            Vector3 branchFwd = stream.transform.forward;
+            float angle = Vector3.Angle(flatFwd, branchFwd);
+
+            Vector3 rightMain = Vector3.Cross(Vector3.up, flatFwd).normalized;
+
+            float sideOffset = Vector3.Dot(stream.transform.position - pos, rightMain);
+
+            Debug.Log($"[BranchDiag] 鍒嗘敮 {id} 鍑犱綍锛歕n" +
+                      $"  閬撳矓鐐?{Fmt(pos)}  涓荤嚎鍒囩嚎={Fmt(flatFwd)}\n" +
+                      $"  鍒嗘敮璧风偣={Fmt(stream.transform.position)}  渚у亸={sideOffset:F2}m\n" +
+                      $"  鍒嗘敮鏈濆悜={Fmt(branchFwd)}  涓庝富绾垮す瑙?{angle:F1}掳锛堝簲鎺ヨ繎 0锛塡n" +
+                      $"  璇ュ垎鏀簲鍦?{(side > 0 ? "鍙充晶" : "宸︿晶")}");
+
+            // 瀹炴祴鍋忚浆鏂瑰悜銆俇nity 缁?Y 杞存瑙掑害鏄€嗘椂閽堬紙淇锛? 宸︼紝
+            // 鎵€浠ユ鍊兼槸宸︺€佽礋鍊兼槸鍙炽€傚拰 side 瀵规瘮灏辫兘纭绗﹀彿瀵逛笉瀵?            Vector3 endFwd = stream.HeadForward;
+
+            float signedTurn = Vector3.SignedAngle(flatFwd, endFwd, Vector3.up);
+
+            // 涓嶇敤 signedTurn 鐨勭鍙疯嚜妫€鈥斺€斿畠鍜岀敓鎴愪晶鍏变韩鍚屼竴濂楄搴︾害瀹氾紝
+            // 绗﹀彿閿欎簡浼氫袱杈逛竴璧烽敊锛屾鏌ユ案杩滈€氳繃銆?            // 鏀圭敤鍑犱綍鐐圭Н锛氬垎鏀笂 s=60 澶勭浉瀵归亾宀旂偣锛屽湪涓荤嚎鍙虫柟鍚戜笂鐨勬姇褰便€?            // 杩欐槸绾綅缃噺锛屽拰鏃嬭浆绾﹀畾鏃犲叧
+            float probeArc = Mathf.Min(60f, Mathf.Max(10f, (float)stream.HeadDistance * 0.8f));
+
+            if (stream.TrySample(probeArc, out var endPos, out _))
+            {
+                Vector3 rightOfMain = Vector3.Cross(Vector3.up, flatFwd).normalized;
+                float lateralDot = Vector3.Dot(endPos - pos, rightOfMain);
+
+                int measuredSide = lateralDot > 0f ? 1 : -1;
+
+                string verdict = measuredSide == side ? "涓€鑷? : "鍙嶄簡";
+
+                Debug.Log($"[BranchDiag] 鍒嗘敮 {id} 瀹炴祴渚у悜锛歴={probeArc:F0}m 澶勭浉瀵归亾宀旂偣" +
+                          $"鍦ㄤ富绾縶(measuredSide > 0 ? "鍙? : "宸?)}渚?" +
+                          $"锛堟í鍚戠偣绉?{lateralDot:F1}m锛夛紝" +
+                          $"鏈熸湜={(side > 0 ? "鍙? : "宸?)}锛寋verdict}");
+            }
+
+            return branch;
+        }
+
+        public TrackStream GetStream(int branchId)
+        {
+            if (branchId == 0) return mainStream;
+
+            for (int i = 0; i < branches.Count; i++)
+            {
+                var b = branches[i];
+                if (b != null && b.Id == branchId && !b.Dead) return b.Stream;
+            }
+
+            return null;
+        }
+
+        public TrackBranch FindBranch(int branchId)
+        {
+            for (int i = 0; i < branches.Count; i++)
+            {
+                var b = branches[i];
+                if (b != null && b.Id == branchId) return b;
+            }
+
+            return null;
+        }
+
+        public int DepthOf(int branchId)
+        {
+            if (branchId == 0) return 0;
+
+            for (int i = 0; i < branches.Count; i++)
+            {
+                var b = branches[i];
+                if (b != null && b.Id == branchId) return b.Depth;
+            }
+
+            return 0;
+        }
+
+        static string Fmt(Vector3 v) => $"({v.x:F2}, {v.y:F2}, {v.z:F2})";
+
+        static Vector3 GetChunkStart(TrackChunk c)
+        {
+            if (c == null) return Vector3.zero;
+            c.SampleWorld(0f, out var p, out _);
+            return p;
+        }
+
+        /// <summary>
+        /// 涓€鏉¤建閬撳湪鏌愪釜寮ч暱澶勭殑銆屾覆鏌撻搧杞ㄤ綅缃€嶅拰銆屾牱鏉′綅缃€嶃€?        ///
+        /// 娓叉煋浣嶇疆鏄湡鐨勪粠杞ㄩ亾缃戞牸椤剁偣閲屾壘鍑烘潵鐨勶細閬嶅巻璇?chunk 涓嬫墍鏈?        /// TrackMesh / TrackSeg 鐨?MeshFilter锛屾妸椤剁偣鍙樻崲鍒颁笘鐣岀┖闂达紝
+        /// 鍙栫鏍锋潯鐐规渶杩戠殑閭ｄ竴涓€傛墍浠ュ畠鍖呭惈瑙嗚灞傚姞鐨勬墍鏈夊亸绉?        /// 锛堣溅閬撱€佸嚑浣曚腑蹇冭ˉ鍋裤€佸瀭鐩村亸绉汇€侀《闈㈠榻愶級锛?        /// 鍜屾牱鏉′綅缃姣斿氨鑳界湅鍑鸿瑙夊拰閫昏緫鏄惁瀵归綈銆?        /// </summary>
+        static void MeasureRenderedRail(TrackStream s, double arc,
+                                        string label,
+                                        out Vector3 renderPos, out Vector3 splinePos)
+        {
+            renderPos = Vector3.zero;
+            splinePos = Vector3.zero;
+
+            if (s == null) return;
+            if (!s.TrySample(arc, out splinePos, out _)) return;
+
+            renderPos = splinePos;
+
+            var chunks = s.Chunks;
+            if (chunks == null) return;
+
+            TrackChunk target = null;
+
+            for (int i = 0; i < chunks.Count; i++)
+            {
+                var c = chunks[i];
+                if (c == null) continue;
+
+                if (arc >= c.StartDistance - 0.01 && arc <= c.StartDistance + c.Length + 0.01)
+                {
+                    target = c;
+                    break;
+                }
+            }
+
+            if (target == null)
+            {
+                Debug.LogWarning($"[MeasA-{label}] 寮ч暱 {arc:F1}m 涓嶅湪浠讳綍 chunk 閲?);
+                return;
+            }
+
+            var filters = target.GetComponentsInChildren<MeshFilter>(true);
+
+            float bestSq = float.MaxValue;
+            bool found = false;
+
+            int usedFilters = 0;
+
+            for (int i = 0; i < filters.Length; i++)
+            {
+                var f = filters[i];
+                if (f == null) continue;
+
+                string n = f.transform.name;
+
+                if (!n.StartsWith("TrackMesh") && !n.StartsWith("TrackSeg")) continue;
+
+                var mesh = f.sharedMesh;
+                if (mesh == null) continue;
+
+                usedFilters++;
+
+                var verts = mesh.vertices;
+                Matrix4x4 m = f.transform.localToWorldMatrix;
+
+                for (int v = 0; v < verts.Length; v++)
+                {
+                    Vector3 w = m.MultiplyPoint3x4(verts[v]);
+                    float d = (w - splinePos).sqrMagnitude;
+
+                    if (d < bestSq)
+                    {
+                        bestSq = d;
+                        renderPos = w;
+                        found = true;
+                    }
+                }
+            }
+
+            if (!found)
+            {
+                Debug.LogWarning($"[MeasA-{label}] chunk {target.StartDistance:F0}m 閲屾病鎵惧埌杞ㄩ亾缃戞牸椤剁偣");
+                return;
+            }
+
+            Debug.Log($"[MeasA-{label}] chunk={target.StartDistance:F0}m " +
+                      $"缃戞牸鏁?{usedFilters} " +
+                      $"鏈€杩戦《鐐?{Fmt(renderPos)} 鏍锋潯={Fmt(splinePos)} " +
+                      $"椤剁偣鍋忕Щ={(renderPos - splinePos).magnitude:F3}m");
+        }
+
+        void OnDrawGizmosSelected()
+        {
+            if (mainStream == null) return;
+
+            DrawStreamPath(mainStream, Color.white);
+
+            for (int i = 0; i < branches.Count; i++)
+            {
+                var b = branches[i];
+                if (b?.Stream == null) continue;
+
+                DrawStreamPath(b.Stream, b.Dead ? Color.gray : Color.green);
+
+                Gizmos.color = Color.yellow;
+                Gizmos.DrawSphere(b.Stream.transform.position, 3f);
+            }
+        }
+
+        static void DrawStreamPath(TrackStream s, Color c)
+        {
+            Gizmos.color = c;
+
+            var chunks = s.Chunks;
+            if (chunks == null) return;
+
+            const int Steps = 4;
+
+            for (int i = 0; i < chunks.Count; i++)
+            {
+                var ch = chunks[i];
+                if (ch == null) continue;
+
+                Vector3 prev = default;
+                bool has = false;
+
+                for (int k = 0; k <= Steps; k++)
+                {
+                    ch.SampleWorld(ch.Length * k / Steps, out var p, out _);
+                    p.y += 0.5f;
+
+                    if (has) Gizmos.DrawLine(prev, p);
+
+                    prev = p;
+                    has = true;
+                }
+            }
+        }
+
+        public static int BranchSeed(int globalSeed, int parentId, int branchId, int side)
+        {
+            unchecked
+            {
+                uint h = (uint)globalSeed * 0x9E3779B1u;
+                h ^= (uint)parentId * 0x85EBCA6Bu;
+                h ^= (uint)branchId * 0xC2B2AE35u;
+                h ^= side > 0 ? 0x27D4EB2Fu : 0x165667B1u;
+                return (int)(h & 0x7FFFFFFF);
+            }
+        }
+    }
+}
