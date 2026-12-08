@@ -11043,8 +11043,8 @@ MonoBehaviour:
   trackProfile: {fileID: 11400000, guid: 7eba7921e85d7ea4facc60168d2c04c4, type: 2}
   stationSideOffset: -71.200005
   mirrorStation: 0
-  stationIntervalMin: 1500
-  stationIntervalMax: 5000
+  stationIntervalMin: 500
+  stationIntervalMax: 1500
   seed: 0
   spawnChaseCamera: 0
   takeOverMainCamera: 0
@@ -11177,7 +11177,7 @@ MonoBehaviour:
   releaseDistance: 500
   hardReleaseDistance: 1000
   sweepInterval: 1
-  junctionProbability: 0.5
+  junctionProbability: 1
   turnoutAngle: 45
   turnoutLength: 100
   outwardHoldDistance: 400

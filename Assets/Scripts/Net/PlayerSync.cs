@@ -49,15 +49,30 @@ namespace BrokenTracks.Net
             public Animator animator;
             public Transform t;
 
-            public Vector3 pos;
-            public float yaw;
+            // ── 姿态：只存局部量，世界位置每帧现算 ──
+            //
+            // 不能存算好的世界坐标：消息 25Hz 才来一次，
+            // 两次消息之间车厢一直在前进，存下来的世界位置会立刻变旧，
+            // 头像被拉向一个越来越落后的点。必须每帧用它当下所在的
+            // 车厢变换重新换算。
+
+            public int carId = -1;
+            public Vector3 localPos;
+            public float localYaw;
+            public Vector3 worldPos;      // 只在不在车上时使用
+            public bool hasValidPose;     // 有没有拿到过任何有效姿态
+
             public bool initialized;
+            public float yaw;
 
             public float moveX, moveZ, speed, pitch, velocityY;
             public bool seated, grounded;
 
             public int lastEventCounter;
             public ulong lastSeenTime;
+
+            /// <summary>车厢解析不出来时保持最后姿态，但不静默——计数后报一次。</summary>
+            public int unresolvedCarFrames;
         }
 
         readonly Dictionary<ulong, RemoteAvatar> remotes = new Dictionary<ulong, RemoteAvatar>();
@@ -169,8 +184,19 @@ namespace BrokenTracks.Net
                 SendState();
             }
 
-            TickRemoteAvatars();
             CullStaleAvatars();
+        }
+
+        /// <summary>
+        /// 远程头像的定位放在 LateUpdate：这一帧列车已经把车厢摆到位了，
+        /// 用它当下的变换换算头像位置才不会差一帧。放在 Update 里
+        /// 会用到上一帧的车厢姿态，高速时就是可见的落后。
+        /// </summary>
+        void LateUpdate()
+        {
+            if (!networked) return;
+
+            TickRemoteAvatars();
         }
 
         /// <summary>把本地玩家的状态打包成一条消息发出去。</summary>
@@ -357,35 +383,22 @@ namespace BrokenTracks.Net
             ApplyState(avatar, msg);
         }
 
+        /// <summary>
+        /// 只把**局部**姿态存下来。世界位置不在这里算——
+        /// 消息 25Hz 才来一次，算好的世界坐标在两次消息之间会立刻变旧，
+        /// 头像就会被拉向一个越来越落后的点。世界位置交给
+        /// TickRemoteAvatars 每帧用当下的车厢变换现算。
+        /// </summary>
         void ApplyState(RemoteAvatar a, PlayerNetMessage msg)
         {
             var s = msg.state;
 
-            // 位置：车厢局部换算成世界坐标，用的是**本机**的车厢姿态
-            Vector3 targetWorld;
-
-            if (s.IsRiding)
-            {
-                var car = GetCarTransform(s.carId);
-                targetWorld = car != null ? car.TransformPoint(s.localPos) : s.worldPos;
-            }
-            else
-            {
-                targetWorld = s.worldPos;
-            }
-
-            if (!a.initialized)
-            {
-                // 第一次收到：直接落位，不要从原点飞过去
-                a.pos = targetWorld;
-                a.yaw = s.localYaw;
-                a.initialized = true;
-            }
-            else
-            {
-                a.pos = targetWorld;
-                a.yaw = s.localYaw;
-            }
+            a.carId = s.IsRiding ? s.carId : -1;
+            a.localPos = s.localPos;
+            a.localYaw = s.localYaw;
+            a.worldPos = s.worldPos;
+            a.hasValidPose = true;
+            a.unresolvedCarFrames = 0;
 
             a.moveX = s.MoveX;
             a.moveZ = s.MoveZ;
@@ -410,18 +423,51 @@ namespace BrokenTracks.Net
             }
         }
 
+        /// <summary>
+        /// 每帧把局部姿态解析成世界姿态。车上时必须用**本机渲染的**车厢，
+        /// 这样头像和车厢用的是同一份位置——车厢走多远，头像就走多远，
+        /// 两者之间永远是常量偏移。
+        /// </summary>
+        bool TryResolveWorldPose(RemoteAvatar a, out Vector3 world, out float yaw)
+        {
+            world = a.worldPos;
+            yaw = a.localYaw;
+
+            if (a.carId < 0) return true;   // 不在车上，世界坐标直接可用
+
+            var car = GetCarTransform(a.carId);
+
+            if (car == null) return false;  // 车厢还没生成出来
+
+            world = car.TransformPoint(a.localPos);
+            yaw = car.eulerAngles.y + a.localYaw;
+
+            return true;
+        }
+
+        /// <summary>
+        /// 取第 carId 节车厢的 Transform。返回值是**本机渲染的**车厢——
+        /// TrainDriver 已经按 renderDistance 把它摆到位了，所以头像和车厢
+        /// 用的是同一份位置，两者之间的偏移永远是常量。
+        ///
+        /// driver 结果缓存：这条路径每帧每个头像都要走，
+        /// 不能在里面做全场景搜索。
+        /// </summary>
         Transform GetCarTransform(int carId)
         {
-            var driver = FindFirstObjectByType<BrokenTracks.TrainDriver>(FindObjectsInactive.Include);
+            if (cachedDriver == null)
+                cachedDriver = FindFirstObjectByType<BrokenTracks.TrainDriver>(FindObjectsInactive.Include);
 
-            if (driver == null) return null;
+            if (cachedDriver == null) return null;
 
-            var cars = driver.Cars;
+            var cars = cachedDriver.Cars;
 
-            if (carId < 0 || carId >= cars.Count) return null;
+            if (cars == null || carId < 0 || carId >= cars.Count) return null;
 
             return cars[carId];
         }
+
+        TrainDriver cachedDriver;
 
         void PlayEvent(RemoteAvatar a, byte kind)
         {
@@ -486,12 +532,44 @@ namespace BrokenTracks.Net
             {
                 var a = kv.Value;
                 if (a.go == null) continue;
+                if (!a.hasValidPose) continue;
 
-                a.t.position = Vector3.Lerp(a.t.position, a.pos, posT);
+                // 每帧用当下的车厢变换重算世界位置。
+                // 解析不出来（车厢还没生成）就保持最后姿态，不猜——
+                // 猜成世界原点会让头像瞬移到地图中心
+                bool resolved = TryResolveWorldPose(a, out var world, out var yaw);
 
-                // 只转 Y，模型的导入修正保留不动
-                var targetRot = Quaternion.Euler(0f, a.yaw, 0f);
-                a.t.rotation = Quaternion.Slerp(a.t.rotation, targetRot, posT);
+                if (!resolved)
+                {
+                    a.unresolvedCarFrames++;
+
+                    if (a.unresolvedCarFrames == 30)
+                    {
+                        Debug.LogError($"[PlayerSync] client {kv.Key} 在车厢 {a.carId} 上，" +
+                                       $"但本机找不到这节车厢，已保持最后姿态。" +
+                                       $"本机车厢数={(GetCarTransform(0) != null ? "有" : "无")}");
+                    }
+                }
+                else
+                {
+                    a.unresolvedCarFrames = 0;
+
+                    if (!a.initialized)
+                    {
+                        // 第一次定位：直接落位，不要从原点飞过去
+                        a.t.position = world;
+                        a.yaw = yaw;
+                        a.initialized = true;
+                    }
+                    else
+                    {
+                        a.t.position = Vector3.Lerp(a.t.position, world, posT);
+                        a.yaw = yaw;
+                    }
+
+                    var targetRot = Quaternion.Euler(0f, a.yaw, 0f);
+                    a.t.rotation = Quaternion.Slerp(a.t.rotation, targetRot, posT);
+                }
 
                 if (a.animator == null) continue;
 

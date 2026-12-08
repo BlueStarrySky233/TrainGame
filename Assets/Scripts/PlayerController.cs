@@ -101,6 +101,11 @@ public class PlayerController : MonoBehaviour
     public bool canMove = true;
     public bool allowInteraction = true;
 
+    /// <summary>状态机。canMove 的自愈以它为准。</summary>
+    PlayerLocomotionState locomotion;
+
+    int canMoveDiag;
+
     void Start()
     {
         GetComponentInChildren<Renderer>().shadowCastingMode = ShadowCastingMode.ShadowsOnly;
@@ -110,6 +115,11 @@ public class PlayerController : MonoBehaviour
 
         if (cameraTransform == null)
             cameraTransform = cam.transform;
+
+        locomotion = GetComponentInParent<PlayerLocomotionState>();
+
+        if (locomotion == null)
+            locomotion = FindFirstObjectByType<PlayerLocomotionState>(FindObjectsInactive.Include);
 
         // 只查找一次并缓存
         var weather = GameObject.Find("WeatherMaster");
@@ -178,6 +188,23 @@ public class PlayerController : MonoBehaviour
                 transform.position.z);
         }
 
+
+        // 状态机（PlayerLocomotionState）才是「该不该能动」的权威。
+        // canMove 是 SeatInteraction 写的第二套开关，两者会不同步：
+        // isSitting 一旦卡在 true，canMove 就永久为 false，
+        // 玩家在任何地方都走不了。这里以状态机为准做一次自愈。
+        if (!canMove && locomotion != null && locomotion.IsWalking)
+        {
+            if (canMoveDiag < 3)
+            {
+                canMoveDiag++;
+
+                Debug.LogWarning("[PlayerController] canMove 卡在 false，但状态机是 Walking，" +
+                                 "已自动恢复。检查 SeatInteraction 是否漏了站起");
+            }
+
+            canMove = true;
+        }
 
         if (!canMove) return;
         // ---------- Input ----------

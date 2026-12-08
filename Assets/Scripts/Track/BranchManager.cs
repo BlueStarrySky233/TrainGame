@@ -99,6 +99,13 @@ namespace BrokenTracks
         [Tooltip("嵌套层数上限。主线是 0，主线直接分出的分支是 1")]
         [SerializeField] int maxJunctionDepth = 2;
 
+        /// <summary>
+        /// 一条分支允许累积的最大转角（度）。超过就不再往同侧弯，
+        /// 只允许走直线或回拐——避免分支最终掉头绕回来横穿主线。
+        /// 必须小于 180。
+        /// </summary>
+        [SerializeField] float branchMaxAccumulatedTurn = 120f;
+
         [Tooltip("分支是否也铺双轨。默认关闭")]
         [SerializeField] bool branchDoubleTrack = false;
 
@@ -661,6 +668,17 @@ namespace BrokenTracks
 
             stream.SetOrigin(pos, flatFwd);
             stream.Init();
+
+            // 转角预算：分支必须在几何上不可能掉头。
+            //
+            // 分支的曲率是随机游走，累积转角没有天然上限，一直朝同侧弯下去
+            // 早晚会绕回来，横穿主线或兄弟分支。给一个总预算之后，
+            // 超出就只允许往回拐或走直线。
+            //
+            // 120° 而不是 180°：掉头需要 180°，但接近 180° 时分支已经
+            // 明显在往回走了，终点朝向只剩很小的正向分量。120° 留出余量，
+            // 保证分支终点相对起点始终朝前。
+            stream.SetTurnBudget(branchMaxAccumulatedTurn);
 
             var branch = new TrackBranch
             {

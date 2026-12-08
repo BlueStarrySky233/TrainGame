@@ -32,6 +32,33 @@ namespace BrokenTracks
         [SerializeField] float maxSegLength = 55f;
         [Tooltip("单段最大转角（度）。转角/段长决定最小转弯半径，别调太大否则会打结")]
         [SerializeField] float maxTurnDeg = 22f;
+
+        /// <summary>
+        /// 累积转角预算（度）。0 表示不限制——主线用 0，行为不变。
+        /// 分支设成小于 180 的值就保证它永远不会掉头。
+        /// </summary>
+        [SerializeField] float maxAccumulatedTurn = 0f;
+
+        /// <summary>已经用掉的转角预算（带符号）。</summary>
+        float accumulatedTurn;
+
+        /// <summary>
+        /// 设置累积转角上限（度）。小于 180 就保证这条流永远不会掉头。
+        /// 主线不调用，保持 0 = 不限制。
+        /// </summary>
+        public void SetTurnBudget(float maxDegrees)
+        {
+            maxAccumulatedTurn = Mathf.Clamp(maxDegrees, 0f, 179f);
+            accumulatedTurn = 0f;
+        }
+
+        /// <summary>已经累积的转角，调试用。</summary>
+        public float AccumulatedTurn => accumulatedTurn;
+
+        /// <summary>转角预算裁剪被触发的次数。0 表示从没超预算。</summary>
+        public int TurnClampCount => turnClampCount;
+
+        int turnClampCount;
         [SerializeField] float maxRise = 1.6f;
         [Tooltip("高度回归强度，越大越贴地")]
         [SerializeField] float heightSpring = 0.03f;
@@ -103,6 +130,18 @@ namespace BrokenTracks
         /// </summary>
         public double FenceSuppressUntil => fenceSuppressUntil;
 
+        /// <summary>
+        /// 车站覆盖的弧长区间（已含 stationMargin）。
+        ///
+        /// 这是动态数据：车站生成时加入、区块回收时清除。
+        /// 碰撞体构建器必须跟着它变，否则会拿「车站还不存在」时的快照
+        /// 建出一批站内栅栏碰撞体，而视觉那边却已经按新区间隐藏了。
+        /// </summary>
+        public IReadOnlyList<(double start, double end)> StationSpans => stationSpans;
+
+        /// <summary>道岔两侧不铺护栏的弧长区间。同样是动态的。</summary>
+        public IReadOnlyList<Vector2> FenceSuppressRanges => fenceSuppressRanges;
+
         /// <summary>道岔偏出角（度）。地面接缝位置要用它反推。</summary>
         public float TurnoutAngle => turnoutAngle;
 
@@ -142,6 +181,14 @@ namespace BrokenTracks
         /// </summary>
         public void RebuildVisualInRange(double fromS, double toS)
         {
+            if (rebuildDiagCalls < 8)
+            {
+                rebuildDiagCalls++;
+
+                Debug.Log($"[RebuildCall] 请求重建 {fromS:F0}..{toS:F0}m，" +
+                          $"当前 chunks={chunks.Count}");
+            }
+
             for (int i = 0; i < chunks.Count; i++)
             {
                 var c = chunks[i];
@@ -150,22 +197,56 @@ namespace BrokenTracks
                 double end = c.StartDistance + c.Length;
                 if (end < fromS || c.StartDistance > toS) continue;
 
+                skipDiagInRange++;
+
                 // 这段本来就不该有轨道视觉（站内由站台模型提供）。
                 // 清掉之后 BuildTrackVisual 会直接 return，不会再建回来，
                 // 结果就是主线在道岔处断一截——看起来像分叉没连上
-                if (c.SkipTrackVisual) continue;
+                if (c.SkipTrackVisual) { skipDiagSkipVisual++; continue; }
 
                 int before = c.GetComponentsInChildren<MeshRenderer>(true).Length;
 
+                // 本来就没有视觉的区块不要碰。
+                // 无条件重建会把一个本来就是 0 的区块清成 0，
+                // 日志里刷出一堆「重建前=0 重建后=0 视觉丢失」，
+                // 反而掩盖了真正需要重建的那些
+                if (before == 0)
+                {
+                    if (skipDiagNoVisual < 3)
+                    {
+                        var mesh = c.transform.Find("TrackMesh");
+
+                        Debug.LogWarning($"[NoVisual] chunk {c.name} 弧长{c.StartDistance:F0}..{end:F0}m " +
+                                         $"子物体={c.transform.childCount} " +
+                                         $"TrackMesh={(mesh != null ? "存在" : "没有")} " +
+                                         $"useProcedural={useProceduralTrack} " +
+                                         $"segPrefab={(trackSegmentPrefab != null ? trackSegmentPrefab.name : "null")}");
+                    }
+
+                    skipDiagNoVisual++;
+                    continue;
+                }
+
                 ClearTrackVisual(c);
                 BuildTrackVisual(c);
-
                 int after = c.GetComponentsInChildren<MeshRenderer>(true).Length;
 
                 Debug.Log($"[RebuildDiag] chunk 弧长{c.StartDistance:F0}m " +
                           $"重建前={before} 重建后={after} " +
                           $"{(after == 0 ? "视觉丢失！" : "正常")}");
             }
+
+            if (rebuildDiagCalls <= 8)
+            {
+                Debug.Log($"[RebuildStat] 区间内 {skipDiagInRange} 个区块：" +
+                          $"跳过(站内)={skipDiagSkipVisual} " +
+                          $"跳过(无视觉)={skipDiagNoVisual} " +
+                          $"实际重建={skipDiagInRange - skipDiagSkipVisual - skipDiagNoVisual}");
+            }
+
+            skipDiagInRange = 0;
+            skipDiagSkipVisual = 0;
+            skipDiagNoVisual = 0;
         }
 
         void ClearTrackVisual(TrackChunk chunk)
@@ -226,6 +307,10 @@ namespace BrokenTracks
             maxRise = src.maxRise;
             heightSpring = src.heightSpring;
             straightStartDistance = src.straightStartDistance;
+
+            // 转角预算不继承：主线是 0（不限制），每条分支由
+            // BranchManager 单独设一个上限，保证它不会掉头绕回来
+            maxAccumulatedTurn = 0f;
 
             heightMode = src.heightMode;
             fixedHeight = src.fixedHeight;
@@ -756,6 +841,24 @@ namespace BrokenTracks
                     : RandomRange(-maxTurnDeg, maxTurnDeg);
             }
 
+            // ── 转角预算 ──
+            //
+            // 分支的曲率是随机游走，累积转角没有任何上限：
+            // 一直朝同一侧弯下去早晚会掉头，掉头之后就会绕回来
+            // 和主线或别的分支交叉。
+            //
+            // 这里给它一个总预算。超出之后：
+            //   朝同侧继续弯 → 拒绝（最多给到预算剩余量）
+            //   朝另一侧弯   → 放行（回拐本身是安全的，还该鼓励）
+            // 主线不设预算（maxAccumulatedTurn = 0），行为完全不变。
+            if (maxAccumulatedTurn > 0.01f)
+                turn = ClampTurnToBudget(turn);
+
+            // 无条件累加：这是「这条流总共拐了多少度」的观测值。
+            // 之前放在 if 里面，导致不设预算的流永远报 0°，
+            // 没法拿它和设了预算的流做对比
+            accumulatedTurn += turn;
+
             // 高度用弹簧拉回 0，避免一路爬升
             // 线路保持绝对水平：不做起伏，所有轨道同高
             float rise = 0f;
@@ -908,6 +1011,14 @@ namespace BrokenTracks
                 fenceSkip = ResolveFenceSkipRange(chunk);
                 fenceBlockedWorld = InNoTrackZone;
             }
+            else if (fenceBranchDiag < 4)
+            {
+                fenceBranchDiag++;
+
+                Debug.LogWarning($"[FenceBranch] chunk {chunk.StartDistance:F0}m " +
+                                 $"hideFencesInStations=false，栅栏禁区这条路被跳过。" +
+                                 $"profile={(trackProfile != null ? trackProfile.name : "null")}");
+            }
 
             Profiler.BeginSample("BrokenTracks.BuildTrackMesh");
             ProceduralTrackBuilder.Build(chunk, trackProfile, trackSegVerticalOffset, mesh,
@@ -964,6 +1075,36 @@ namespace BrokenTracks
         }
 
         /// <summary>
+        /// 把这一段的转角裁到预算之内。
+        ///
+        /// 规则：朝同一侧继续弯的，最多给到预算剩余量；用完就强制走直线。
+        /// 朝反方向的弯不受限制——回拐会消耗预算的反向额度，
+        /// 自然受另一侧的上限约束。
+        /// </summary>
+        float ClampTurnToBudget(float turn)
+        {
+            if (turn == 0f) return 0f;
+
+            float next = accumulatedTurn + turn;
+
+            // 没超预算，原样放行
+            if (Mathf.Abs(next) <= maxAccumulatedTurn) return turn;
+
+            float sign = Mathf.Sign(turn);
+
+            // 这一弯和已累积的方向相反：永远放行
+            if (accumulatedTurn != 0f && sign != Mathf.Sign(accumulatedTurn))
+                return turn;
+
+            // 同向且会超出：只给到剩余额度
+            float room = maxAccumulatedTurn - Mathf.Abs(accumulatedTurn);
+
+            turnClampCount++;
+
+            return room > 0.01f ? sign * room : 0f;
+        }
+
+        /// <summary>
         /// 求出落在这个 chunk 内的栅栏禁区，返回 chunk 局部弧长区间。
         /// y &lt;= x 表示没有禁区。
         /// </summary>
@@ -973,6 +1114,23 @@ namespace BrokenTracks
 
             double chunkStart = chunk.StartDistance;
             double chunkEnd = chunk.StartDistance + chunk.Length;
+
+            if (fenceDiag < 6)
+            {
+                fenceDiag++;
+
+                Debug.Log($"[FenceEnter] chunk {chunkStart:F0}..{chunkEnd:F0}m " +
+                          $"stationSpans={stationSpans.Count} " +
+                          $"suppressRanges={fenceSuppressRanges.Count} " +
+                          $"suppressUntil={fenceSuppressUntil:F1} margin={margin:F1}");
+
+                if (stationSpans.Count > 0)
+                {
+                    var s0 = stationSpans[0];
+
+                    Debug.Log($"[FenceEnter]   车站[0]={s0.start:F0}..{s0.end:F0}m");
+                }
+            }
 
             // 分支的道岔段不铺护栏：那里紧贴主线，护栏会插进主线的轨道
             if (fenceSuppressUntil > 0.01f)
@@ -1001,11 +1159,53 @@ namespace BrokenTracks
                 double a = System.Math.Max(span.start - margin, chunkStart);
                 double b = System.Math.Min(span.end + margin, chunkEnd);
 
-                if (b > a) return new Vector2((float)(a - chunkStart), (float)(b - chunkStart));
+                if (b > a)
+                {
+                    if (fenceDiag < 12)
+                    {
+                        fenceDiag++;
+
+                        Debug.Log($"[FenceDiag] chunk {chunkStart:F0}..{chunkEnd:F0}m " +
+                                  $"命中车站 {span.start:F0}..{span.end:F0}m " +
+                                  $"→ 局部禁区 {(a - chunkStart):F0}..{(b - chunkStart):F0}");
+                    }
+
+                    return new Vector2((float)(a - chunkStart), (float)(b - chunkStart));
+                }
+            }
+
+            // 走到这里说明这个 chunk 没有车站禁区。
+            // 如果它和车站有交集却没命中，说明被前面的道岔判定提前吃掉了
+            if (stationSpans.Count > 0 && fenceDiag < 12)
+            {
+                for (int i = 0; i < stationSpans.Count; i++)
+                {
+                    var span = stationSpans[i];
+
+                    if (chunkEnd < span.start || chunkStart > span.end) continue;
+
+                    fenceDiag++;
+
+                    Debug.LogWarning($"[FenceDiag] chunk {chunkStart:F0}..{chunkEnd:F0}m " +
+                                     $"与车站 {span.start:F0}..{span.end:F0}m 有交集，" +
+                                     $"但没有命中禁区——被道岔判定提前返回了");
+
+                    break;
+                }
             }
 
             return Vector2.zero;
         }
+
+        int fenceDiag;
+
+        int rebuildDiagCalls;
+
+        int fenceBranchDiag;
+
+        int skipDiagInRange;
+        int skipDiagSkipVisual;
+        int skipDiagNoVisual;
 
         /// <summary>这个全局弧长是否落在某个车站的栅栏禁区内。</summary>
         bool InStationFenceSpan(double s)
@@ -1203,6 +1403,19 @@ namespace BrokenTracks
             // 控制点给出线路接入范围，两侧各留一段可调余量覆盖建筑本体。
             stationSpans.Add((chunk.StartDistance - stationMargin,
                               chunk.StartDistance + chunk.Length + stationMargin));
+
+            // 车站跨度是决定栅栏该不该画的判据，它刚刚变了。
+            //
+            // 站台段自己会走下面的 BuildTrackVisual，但**前方已建好的区块**
+            // 的栅栏可能一直延伸进车站范围，它们是在车站还不存在时画的。
+            // 栅栏和轨道在 ProceduralTrackBuilder 里合并成同一个 mesh，
+            // 没法只删栅栏那部分，只能整块重建。
+            //
+            // 往前多扩一个区块长度：栅栏分段跟着区块走，区块是最小失效单位
+            double rebuildFrom = chunk.StartDistance - stationMargin - chunk.Length;
+            double rebuildTo = chunk.StartDistance + chunk.Length + stationMargin + chunk.Length;
+
+            RebuildVisualInRange(rebuildFrom, rebuildTo);
 
             // 允许直穿车站时站台段也要铺轨道。平时 SkipTrackVisual 会让它直接返回，
             // 而且 AppendChunk 走站点分支时是提前 return 的，不会走到主链那行调用。

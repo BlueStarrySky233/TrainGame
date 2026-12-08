@@ -95,6 +95,8 @@ namespace BrokenTracks
         {
             if (stream == null) return;
 
+            SyncFenceExclusions();
+
             var chunks = stream.Chunks;
             if (chunks == null) return;
 
@@ -142,6 +144,191 @@ namespace BrokenTracks
 
             BuildForChunk(chunk);
             builtChunks.Add(chunk);
+        }
+
+        // ── 栅栏排除区的变化同步 ──
+
+        readonly List<(double start, double end)> knownStationSpans = new List<(double, double)>();
+        readonly List<Vector2> knownFenceSuppress = new List<Vector2>();
+
+        bool exclusionsInitialized;
+
+        /// <summary>
+        /// 车站跨度和道岔抑制区都是动态的：车站生成时加入、区块回收时清除。
+        ///
+        /// builtChunks 让每个区块的碰撞体只建一次，所以这些区间一变，
+        /// 之前按旧快照建出来的碰撞体就必须作废重建——不然车站里的栅栏
+        /// 视觉已经隐藏了，碰撞体还留着，玩家会撞到一堵看不见的墙。
+        ///
+        /// 只在区间真的变化时才动 builtChunks，正常帧只是两轮浅比较。
+        /// </summary>
+        void SyncFenceExclusions()
+        {
+            if (stream == null) return;
+
+            var spans = stream.StationSpans;
+            var suppress = stream.FenceSuppressRanges;
+
+            if (!exclusionsInitialized)
+            {
+                Copy(spans, knownStationSpans);
+                Copy(suppress, knownFenceSuppress);
+
+                exclusionsInitialized = true;
+                return;
+            }
+
+            bool changed = false;
+
+            // 新增的车站区间
+            for (int i = 0; i < spans.Count; i++)
+            {
+                if (Contains(knownStationSpans, spans[i].start, spans[i].end)) continue;
+
+                InvalidateRange(spans[i].start, spans[i].end);
+                changed = true;
+            }
+
+            // 被移除的车站区间（区块回收）
+            for (int i = 0; i < knownStationSpans.Count; i++)
+            {
+                if (Contains(spans, knownStationSpans[i].start, knownStationSpans[i].end)) continue;
+
+                InvalidateRange(knownStationSpans[i].start, knownStationSpans[i].end);
+                changed = true;
+            }
+
+            // 新增的道岔抑制区
+            for (int i = 0; i < suppress.Count; i++)
+            {
+                var r = suppress[i];
+
+                if (Contains(knownFenceSuppress, r.x, r.y)) continue;
+
+                InvalidateRange(r.x, r.y);
+                changed = true;
+            }
+
+            if (changed)
+            {
+                Copy(spans, knownStationSpans);
+                Copy(suppress, knownFenceSuppress);
+            }
+        }
+
+        /// <summary>
+        /// 让落在弧长区间内的区块作废，下一帧 LateUpdate 会重判并重建。
+        /// 已生成的碰撞体一并销毁——不销毁的话它们会留在场景里继续挡人。
+        /// </summary>
+        public void InvalidateRange(double fromS, double toS)
+        {
+            if (toS < fromS) (fromS, toS) = (toS, fromS);
+            if (stream == null) return;
+
+            // 先收集再处理。不能在遍历 HashSet 的过程中销毁对象，
+            // 那会让回调里访问到已经销毁的引用（MissingReferenceException）
+            pendingInvalidate.Clear();
+
+            foreach (var c in builtChunks)
+            {
+                if (c == null) continue;
+
+                double end = c.StartDistance + c.Length;
+
+                if (end < fromS || c.StartDistance > toS) continue;
+
+                pendingInvalidate.Add(c);
+            }
+
+            if (pendingInvalidate.Count == 0) return;
+
+            for (int i = 0; i < pendingInvalidate.Count; i++)
+            {
+                var c = pendingInvalidate[i];
+
+                builtChunks.Remove(c);
+
+                if (!c) continue;
+
+                try
+                {
+                    DestroyChunkColliders(c);
+                }
+                catch (System.Exception e)
+                {
+                    Debug.LogError($"[TrackColliderBuilder] 销毁区块 {c.name} 的碰撞体时出错：" +
+                                   $"{e.GetType().Name}: {e.Message}\n{e.StackTrace}");
+                }
+            }
+
+            int count = pendingInvalidate.Count;
+
+            pendingInvalidate.Clear();
+
+            Debug.LogWarning($"[TrackColliderBuilder] 栅栏排除区变化 弧长 {fromS:F0}..{toS:F0}m，" +
+                             $"失效并重建 {count} 个区块的碰撞体");
+        }
+
+        readonly List<TrackChunk> pendingInvalidate = new List<TrackChunk>(16);
+
+        /// <summary>销毁这个区块之前建出来的碰撞体对象。</summary>
+        void DestroyChunkColliders(TrackChunk chunk)
+        {
+            if (chunk == null) return;
+
+            // BuildForChunk 会在 chunk 下建一个名为 Colliders 的根，
+            // 轨道/地面/栅栏的碰撞体都挂在它下面
+            var root = chunk.transform.Find("Colliders");
+
+            if (root == null) return;
+
+            // 同一帧内还会重建一个新的 Colliders。先把旧的摘出层级并改名，
+            // 否则 Find 可能命中旧的，新根又建在同一父级下，
+            // 下一轮失效时只会销毁一个，残留越积越多
+            root.name = "Colliders_Stale";
+            root.SetParent(null, true);
+
+            // 编辑器里跑审计（非 Play）时 Destroy 不会立即生效，
+            // 旧碰撞体还会留在场景里被 OverlapSphere 扫到
+            if (Application.isPlaying) Destroy(root.gameObject);
+            else DestroyImmediate(root.gameObject);
+        }
+
+        static void Copy(IReadOnlyList<(double start, double end)> src,
+                         List<(double, double)> dst)
+        {
+            dst.Clear();
+
+            for (int i = 0; i < src.Count; i++) dst.Add((src[i].start, src[i].end));
+        }
+
+        static void Copy(IReadOnlyList<Vector2> src, List<Vector2> dst)
+        {
+            dst.Clear();
+
+            for (int i = 0; i < src.Count; i++) dst.Add(src[i]);
+        }
+
+        static bool Contains(IReadOnlyList<(double start, double end)> list, double start, double end)
+        {
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (System.Math.Abs(list[i].start - start) < 0.01
+                    && System.Math.Abs(list[i].end - end) < 0.01) return true;
+            }
+
+            return false;
+        }
+
+        static bool Contains(IReadOnlyList<Vector2> list, float x, float y)
+        {
+            for (int i = 0; i < list.Count; i++)
+            {
+                if (System.Math.Abs(list[i].x - x) < 0.01f
+                    && System.Math.Abs(list[i].y - y) < 0.01f) return true;
+            }
+
+            return false;
         }
 
         void BuildForChunk(TrackChunk chunk)
